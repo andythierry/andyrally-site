@@ -111,16 +111,19 @@ footer b{color:var(--texte)}
   <a href="#architecture">Architecture</a>
   <a href="#implantation">Implantation</a>
   <a href="#brochage">Brochage</a>
+  <a href="#connecteurs">Connecteurs</a>
   <a href="#alimentation">Alimentation</a>
   <a href="#etat">État</a>
   <a href="#journal">Journal</a>
+  <a href="applications.html" style="color:var(--vert)">Applications →</a>
 </div></nav>
 
 <header><div class="w">
   <div class="sur">Projet Thierry · carte rallye</div>
   <h1>Carte <span>ANDY</span></h1>
   <p class="chapo">Une carte électronique sur mesure pour voiture de rallye : elle mesure, enregistre, filme et transmet, en 4G comme en LoRa, depuis 70 × 84 mm.</p>
-  <div class="etat"><i></i>Version 3 — routée, pas encore commandée</div>
+  <div class="etat"><i></i>Version 3 — routée, devis obtenu, pas encore commandée</div>
+  <p style="margin:18px 0 0"><a href="applications.html" style="font-weight:600">Voir les 6 applications possibles de la carte →</a></p>
   <div class="chiffres">
     <div><b>70 × 84</b><small>millimètres</small></div>
     <div><b>6</b><small>couches de cuivre</small></div>
@@ -218,7 +221,7 @@ footer b{color:var(--texte)}
       <figcaption>Empilage des 6 couches.</figcaption>
       <ul class="points ok" style="margin-top:22px">
         <li><b>Contrôle KiCad de la version 3 :</b> aucune liaison manquante, aucun défaut d'isolement.</li>
-        <li><b>Vias de 0,3 mm</b>, pour rester dans le procédé standard du fabricant.</li>
+        <li><b>Vias de 0,3 mm</b>, bouchés à la résine ; finition OSP, empilage JLC06161H-3313 du fabricant.</li>
         <li><b>Empreinte du modem</b> dessinée sur mesure (124 pastilles) d'après la documentation SIMCom, puis comparée à celle du fabricant.</li>
       </ul>
     </div>
@@ -275,8 +278,27 @@ footer b{color:var(--texte)}
   </div>
 </div></section>
 
+<section id="connecteurs"><div class="w">
+  <h2><em>05</em>Connecteurs d'entrées-sorties</h2>
+  <p class="intro">Les entrées-sorties sortent sur quatre emplacements traversants au pas de 2,54 mm, prévus pour des embases verrouillables Molex SL soudées à la main. La broche 1 est la pastille carrée.</p>
+  <div class="tab"><table>
+    <thead><tr><th>Repère</th><th>Position</th><th>Broches 1 → n</th></tr></thead>
+    <tbody>
+      <tr><td>J11 · 10 voies</td><td>bord droit, broche 1 en haut</td><td>OUT0 à OUT7, +3,3 V, GND</td></tr>
+      <tr><td>J12 · 6 voies</td><td>bas centre, broche 1 à gauche</td><td>AI0, AI1, AI2, AI3, +5 V, GND</td></tr>
+      <tr><td>J13 · 4 voies</td><td>bas gauche, broche 1 à gauche</td><td>IO1, IO2, +3,3 V, GND</td></tr>
+      <tr><td>J14 · 2 voies</td><td>centre, broche 1 à gauche</td><td>CAN H, CAN L</td></tr>
+      <tr><td>J2 · 4 plots</td><td>au-dessus du bloc alimentation</td><td>12 V, GND, B−, B+ <small>(fils soudés ; B− n'est pas la masse)</small></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="points att" style="margin-top:16px">
+    <li><b>Embases proposées :</b> Molex SL série 70543, droites, à verrou, 3 A par contact. Références côté faisceau à confirmer avant achat.</li>
+    <li><b>Point délicat :</b> autour de J12 la place est comptée (composants à 1,6 mm). Si l'embase à verrou ne passe pas, une embase sans jupe y sera montée.</li>
+  </ul>
+</div></section>
+
 <section id="alimentation"><div class="w">
-  <h2><em>05</em>Alimentation et choix de conception</h2>
+  <h2><em>06</em>Alimentation et choix de conception</h2>
   <p class="intro">La carte accepte trois sources et bascule de l'une à l'autre : le 12 V de la voiture, le 5 V de l'USB-C et une cellule 18650.</p>
   <div class="deux">
     <ul class="points ok">
@@ -295,7 +317,7 @@ footer b{color:var(--texte)}
 </div></section>
 
 <section id="etat"><div class="w">
-  <h2><em>06</em>État d'avancement</h2>
+  <h2><em>07</em>État d'avancement</h2>
   <p class="intro">La carte est dessinée et routée, les fichiers de fabrication de la version 3 existent. Elle n'est pas encore commandée, et rien n'a été testé sur table.</p>
   <div class="deux">
     <div>
@@ -305,14 +327,16 @@ footer b{color:var(--texte)}
         <li>Placement, routage 6 couches, contrôle des règles.</li>
         <li>Gerbers, nomenclature et fichier de placement de la version 3.</li>
         <li>Stock vérifié pour le modem et le lecteur microSD.</li>
+        <li>Devis réel obtenu : 5 circuits 6 couches, dont 2 cartes assemblées.</li>
+        <li>Sens des diodes, LED et petits boîtiers contrôlé dans la visionneuse d'assemblage (22 composants conformes).</li>
+        <li>Brochage des connecteurs relevé directement sur les fichiers de fabrication.</li>
       </ul>
     </div>
     <div>
       <h3>À lever avant commande</h3>
       <ul class="points att">
-        <li><b>Devis réel</b> en 6 couches, pour 2 cartes assemblées sur 5 fabriquées.</li>
-        <li><b>Pistes d'antenne :</b> largeur à confirmer pour l'empilage du fabricant.</li>
-        <li><b>Sens du connecteur caméra</b> à confirmer dans la visionneuse d'assemblage.</li>
+                <li><b>Pistes d'antenne :</b> 0,17 mm calculé pour l'empilage retenu, à confirmer avec le calculateur du fabricant.</li>
+        <li><b>Sens de la nappe caméra</b> à fixer selon la caméra retenue.</li>
         <li><b>Commutateur radio du LoRa</b> et polarisation de l'antenne GPS à vérifier.</li>
         <li><b>Protection de la 18650 :</b> elle coupe vers 2,5 A, près des pointes du modem. À valider à l'essai.</li>
         <li><b>Programme de test</b> à écrire ; étage 12 V jamais essayé.</li>
@@ -322,10 +346,11 @@ footer b{color:var(--texte)}
 </div></section>
 
 <section id="journal"><div class="w">
-  <h2><em>07</em>Journal des évolutions</h2>
+  <h2><em>08</em>Journal des évolutions</h2>
   <p class="intro">Cette page est mise à jour à chaque évolution de la carte. La plus récente est en haut.</p>
   <div class="journal">
     <!-- JOURNAL : ajouter la nouvelle entrée ici, en premier -->
+    <article><time>1er janvier 2027 · v3, soir</time><h3>Connecteurs, devis réel et applications</h3><p>La carte v3 reste inchangée : les entrées-sorties reçoivent des embases verrouillables au pas de 2,54 mm dans les emplacements existants. Le modem reste en 4G. Devis réel obtenu, orientation des composants contrôlée. Le site gagne une page de six applications possibles.</p></article>
     <article><time>1er janvier 2027 · v3</time><h3>Composants en rupture remplacés</h3><p>Lecteur microSD remplacé par le Molex 104031-0811 et carte re-routée autour de lui. Baromètre laissé non monté, faute de stock. Rotation du connecteur caméra corrigée. Nouveaux fichiers de fabrication.</p></article>
     <article><time>31 décembre 2026 · v2</time><h3>Passage en 6 couches</h3><p>En 4 couches, 1,2 m de pistes traversaient le plan de masse. Elles passent sur deux couches internes ; la masse et le 3,3 V redeviennent des plans pleins.</p></article>
     <article><time>31 décembre 2026 · v1</time><h3>Premier routage complet, en 4 couches</h3><p>145 composants et 116 liaisons sur 70 × 84 mm. Régulateur 3,3 V porté à 1 A, support nano-SIM choisi.</p></article>
