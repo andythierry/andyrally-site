@@ -122,7 +122,7 @@ footer b{color:var(--texte)}
   <div class="sur">Projet Thierry · carte rallye</div>
   <h1>Carte <span>ANDY</span></h1>
   <p class="chapo">Une carte électronique sur mesure pour voiture de rallye : elle mesure, enregistre, filme et transmet, en 4G comme en LoRa, depuis 70 × 84 mm.</p>
-  <div class="etat"><i></i>Version 3 — routée, devis obtenu, pas encore commandée</div>
+  <div class="etat"><i></i>Version 3.2 — vérifiée, prête à commander, pas encore commandée</div>
   <p style="margin:18px 0 0"><a href="applications.html" style="font-weight:600">Voir les 6 applications possibles de la carte →</a></p>
   <div class="chiffres">
     <div><b>70 × 84</b><small>millimètres</small></div>
@@ -138,7 +138,7 @@ footer b{color:var(--texte)}
   <div class="grille">
     <div class="bloc"><h3>Processeur</h3><div class="ref">ESP32-S3-WROOM-1-N16R8 (C2913202)</div><p>Wi-Fi et Bluetooth, 16 Mo de flash, 8 Mo de mémoire PSRAM. Programmation par l'USB-C.</p></div>
     <div class="bloc"><h3>4G + GPS <span class="bus">UART</span></h3><div class="ref">SIMCom A7670E-FASE (C7435296)</div><p>Modem 4G avec GPS intégré, support nano-SIM, deux prises d'antenne U.FL. Prévu pour une carte SIM Orange Réunion.</p></div>
-    <div class="bloc"><h3>LoRa 868 MHz <span class="bus">SPI</span></h3><div class="ref">Ai-Thinker Ra-01SH (C2764087)</div><p>Radio longue portée à base de SX1262, prise d'antenne U.FL. Pour transmettre là où la 4G ne passe pas.</p></div>
+    <div class="bloc"><h3>LoRa 868 MHz <span class="bus">SPI</span></h3><div class="ref">Ai-Thinker Ra-01SH (C2764087)</div><p>Radio longue portée à base de SX1262. L'antenne 868 MHz se branche sur la prise IPEX du module lui-même. Pour transmettre là où la 4G ne passe pas.</p></div>
     <div class="bloc"><h3>Bus CAN <span class="bus">TWAI</span></h3><div class="ref">SN65HVD230</div><p>Dialogue avec le calculateur moteur et les autres équipements de la voiture.</p></div>
     <div class="bloc"><h3>Caméra <span class="bus">DVP</span></h3><div class="ref">Connecteur FPC 24 broches, pas 0,5 mm</div><p>Pour une caméra OV2640 ou OV5640, en liaison parallèle 8 bits.</p></div>
     <div class="bloc"><h3>Accéléromètre + gyroscope <span class="bus">I2C</span></h3><div class="ref">ISM330DHCX</div><p>Centrale inertielle 6 axes de gamme industrielle : accélérations, freinages, appuis en virage.</p></div>
@@ -207,7 +207,7 @@ footer b{color:var(--texte)}
         <g stroke="#9db3a9" stroke-width="2" fill="none"><path d="M0 -14H700M0 -22v16M700 -22v16"/><path d="M714 0V840M706 0h16M706 840h16"/></g>
         <g font-family="ui-monospace,monospace" font-size="18" fill="#9db3a9"><text x="350" y="-20" text-anchor="middle">70 mm</text><text x="722" y="430" transform="rotate(90 722 430)" text-anchor="middle">84 mm</text></g>
       </svg>
-      <figcaption>Schéma de principe, à l'échelle, d'après le premier placement. Le bus CAN, le connecteur Qwiic et les trois prises d'antenne U.FL ne sont pas représentés.</figcaption>
+      <figcaption>Schéma de principe, à l'échelle, d'après le premier placement. Le bus CAN, le connecteur Qwiic et les deux prises d'antenne U.FL (4G et GPS) ne sont pas représentés.</figcaption>
     </figure>
     <div>
       <div class="pile">
@@ -325,21 +325,24 @@ footer b{color:var(--texte)}
       <ul class="points ok">
         <li>Cahier des charges et brochage figés.</li>
         <li>Placement, routage 6 couches, contrôle des règles.</li>
-        <li>Gerbers, nomenclature et fichier de placement de la version 3.</li>
+        <li>Gerbers, nomenclature et fichier de placement de la version 3.2.</li>
         <li>Stock vérifié pour le modem et le lecteur microSD.</li>
         <li>Devis réel obtenu : 5 circuits 6 couches, dont 2 cartes assemblées.</li>
         <li>Sens des diodes, LED et petits boîtiers contrôlé dans la visionneuse d'assemblage (22 composants conformes).</li>
         <li>Brochage des connecteurs relevé directement sur les fichiers de fabrication.</li>
+        <li>Protection de la 18650 et alimentation de l'antenne GPS comparées aux fiches techniques : câblage conforme.</li>
+        <li>Pistes d'antenne 4G et GPS ramenées à 0,15 mm pour 50 Ω (valeur calculée).</li>
+        <li>Programme de test écrit (syntaxe contrôlée, pas encore exécuté sur une carte).</li>
       </ul>
     </div>
     <div>
-      <h3>À lever avant commande</h3>
+      <h3>À vérifier à la réception</h3>
       <ul class="points att">
-                <li><b>Pistes d'antenne :</b> 0,17 mm calculé pour l'empilage retenu, à confirmer avec le calculateur du fabricant.</li>
-        <li><b>Sens de la nappe caméra</b> à fixer selon la caméra retenue.</li>
-        <li><b>Commutateur radio du LoRa</b> et polarisation de l'antenne GPS à vérifier.</li>
-        <li><b>Protection de la 18650 :</b> elle coupe vers 2,5 A, près des pointes du modem. À valider à l'essai.</li>
-        <li><b>Programme de test</b> à écrire ; étage 12 V jamais essayé.</li>
+        <li><b>Devis à relever de nouveau</b> avec les fichiers de la version 3.2.</li>
+        <li><b>Sens de la nappe caméra</b> à contrôler avec la caméra retenue avant de la brancher.</li>
+        <li><b>Aiguillage d'antenne du LoRa :</b> à confirmer par un essai radio entre deux cartes.</li>
+        <li><b>Protection de la 18650 :</b> seuil estimé entre 1,5 et 2,5 A ; tenue de la tension à mesurer pendant l'accrochage du modem.</li>
+        <li><b>Étage 12 V</b> jamais essayé ; programme de test à exécuter sur la carte réelle.</li>
       </ul>
     </div>
   </div>
@@ -350,6 +353,7 @@ footer b{color:var(--texte)}
   <p class="intro">Cette page est mise à jour à chaque évolution de la carte. La plus récente est en haut.</p>
   <div class="journal">
     <!-- JOURNAL : ajouter la nouvelle entrée ici, en premier -->
+    <article><time>1er janvier 2027 · v3.2</time><h3>Dernières vérifications avant commande</h3><p>La piste d'antenne LoRa, longue et mal référencée, disparaît avec son connecteur : l'antenne se branche sur la prise du module. Pistes 4G et GPS ramenées à 0,15 mm. Rotations d'assemblage corrigées pour quatre composants. Protection batterie et antenne GPS vérifiées sur fiche technique. Programme de test écrit.</p></article>
     <article><time>1er janvier 2027 · v3, soir</time><h3>Connecteurs, devis réel et applications</h3><p>La carte v3 reste inchangée : les entrées-sorties reçoivent des embases verrouillables au pas de 2,54 mm dans les emplacements existants. Le modem reste en 4G. Devis réel obtenu, orientation des composants contrôlée. Le site gagne une page de six applications possibles.</p></article>
     <article><time>1er janvier 2027 · v3</time><h3>Composants en rupture remplacés</h3><p>Lecteur microSD remplacé par le Molex 104031-0811 et carte re-routée autour de lui. Baromètre laissé non monté, faute de stock. Rotation du connecteur caméra corrigée. Nouveaux fichiers de fabrication.</p></article>
     <article><time>31 décembre 2026 · v2</time><h3>Passage en 6 couches</h3><p>En 4 couches, 1,2 m de pistes traversaient le plan de masse. Elles passent sur deux couches internes ; la masse et le 3,3 V redeviennent des plans pleins.</p></article>
@@ -361,7 +365,7 @@ footer b{color:var(--texte)}
 
 <footer><div class="w">
   <p><b>Carte ANDY</b> — Projet Thierry, La Réunion. Conception sous KiCad, fabrication et assemblage prévus chez JLCPCB.</p>
-  <p>Dernière mise à jour : <b>1er janvier 2027</b> · version de la carte : <b>v3</b></p>
+  <p>Dernière mise à jour : <b>1er janvier 2027</b> · version de la carte : <b>v3.2</b></p>
 </div></footer>
 
 </body>
