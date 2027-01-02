@@ -309,9 +309,9 @@ footer b{color:var(--texte)}
 </div></section>
 
 <section id="boitier"><div class="w">
-  <h2><em>06</em>Boîtier</h2>
-  <p class="intro">Un boîtier noir à écritures rouges, à imprimer en 3D, qui loge la carte, la cellule 18650 et la caméra. Version 1.4 : dessinée, pas encore imprimée.</p>
-  <figure><img src="img/boitier-ferme.png" width="1280" height="960" loading="lazy" alt="Boîtier noir fermé, montagne et nom Carte ANDY en rouge, vu de dessus et en perspective"><figcaption>Boîtier v1.4 fermé. Les trois pastilles rouges laissent voir les voyants.</figcaption></figure>
+  <h2><em>06</em>Boîtier télémétrie Andy</h2>
+  <p class="intro">Un boîtier noir à écritures rouges, à imprimer en 3D, qui loge la Carte ANDY, la cellule 18650 et la caméra. Le dessin évolue encore : les vues montrent l'étape v1.4, jamais imprimée.</p>
+  <figure><img src="img/boitier-ferme.png" width="1280" height="960" loading="lazy" alt="Boîtier noir fermé, montagne et nom Carte ANDY en rouge, vu de dessus et en perspective"><figcaption>Aperçu provisoire, v1.4 : le couvercle porte encore l'ancien marquage « Carte ANDY ». Les trois pastilles rouges laissent voir les voyants.</figcaption></figure>
   <div class="deux" style="margin-top:26px">
     <figure><img src="img/boitier-ouvert.png" width="1280" height="960" loading="lazy" alt="Intérieur du boîtier sans la carte : cellule 18650, plots de fixation et support de caméra"><figcaption>Intérieur, sans la carte ni le couvercle. Vue de la v1.3, dont la v1.4 reprend la structure. En bleu, la cellule 18650 ; les autres couleurs servent à la lecture.</figcaption></figure>
     <ul class="points ok">
@@ -324,6 +324,7 @@ footer b{color:var(--texte)}
     </ul>
   </div>
   <ul class="points att" style="margin-top:16px">
+    <li><b>En cours de dessin :</b> des fixations par gros colliers de serrage, pour monter le boîtier sur l'arceau, y compris à l'envers, et le nouveau marquage du couvercle. Les cotes peuvent changer.</li>
     <li><b>Étanchéité non prouvée.</b> Le boîtier est conçu pour résister à l'eau ; un essai à vide, sans électronique, doit le confirmer.</li>
     <li><b>Tenue au choc seulement calculée</b>, pour 20 g, avec une impression réussie. Les vibrations répétées, les vis et le verre ne sont pas couverts par ce calcul.</li>
     <li><b>Caméra à confirmer :</b> le logement suppose une OV2640 à tête de 8,5 mm et nappe de 75 mm.</li>
@@ -352,7 +353,7 @@ footer b{color:var(--texte)}
 
 <section id="etat"><div class="w">
   <h2><em>08</em>État d'avancement</h2>
-  <p class="intro">La carte est dessinée et routée, les fichiers de fabrication de la version 3.4 existent, et son boîtier est dessiné. Rien n'est encore fabriqué, imprimé ni testé.</p>
+  <p class="intro">La carte est dessinée et routée, les fichiers de fabrication de la version 3.4 existent, et son boîtier est en cours de dessin. Rien n'est encore fabriqué, imprimé ni testé.</p>
   <div class="deux">
     <div>
       <h3>Fait</h3>
@@ -367,7 +368,7 @@ footer b{color:var(--texte)}
         <li>Protection de la 18650 et alimentation de l'antenne GPS comparées aux fiches techniques : câblage conforme.</li>
         <li>Alimentation du GPS corrigée selon les consignes de SIMCom.</li>
         <li>Connecteurs, cordons et antennes sélectionnés.</li>
-        <li>Boîtier v1.4 dessiné, avec caméra et joints.</li>
+        <li>Première forme du boîtier dessinée (v1.4), avec caméra et joints.</li>
         <li>Programme de test écrit (syntaxe contrôlée, pas encore exécuté sur une carte).</li>
       </ul>
     </div>
@@ -379,7 +380,7 @@ footer b{color:var(--texte)}
         <li><b>Aiguillage d'antenne du LoRa :</b> à confirmer par un essai radio entre deux cartes.</li>
         <li><b>Protection de la 18650 :</b> seuil estimé entre 1,5 et 2,5 A ; tenue de la tension à mesurer pendant l'accrochage du modem.</li>
         <li><b>Étage 12 V</b> jamais essayé ; programme de test à exécuter sur la carte réelle.</li>
-        <li><b>Boîtier :</b> impression, essai à l'eau et essai sur la voiture à faire.</li>
+        <li><b>Boîtier :</b> fixations d'arceau à dessiner, puis impression, essai à l'eau et essai sur la voiture à faire.</li>
       </ul>
     </div>
   </div>
@@ -390,6 +391,7 @@ footer b{color:var(--texte)}
   <p class="intro">Cette page est mise à jour à chaque évolution de la carte. La plus récente est en haut.</p>
   <div class="journal">
     <!-- JOURNAL : ajouter la nouvelle entrée ici, en premier -->
+    <article><time>2 janvier 2027 · boîtier</time><h3>Le boîtier devient « Boîtier télémétrie Andy »</h3><p>La carte garde son nom, Carte ANDY. Des fixations pour l'arceau sont en cours d'ajout au dessin.</p></article>
     <article><time>2 janvier 2027 · boîtier v1.4</time><h3>Un boîtier noir et rouge, avec caméra et joints</h3><p>Le boîtier loge la carte, la cellule 18650 et la caméra derrière un hublot. Le couvercle, l'USB-C, le faisceau et les trois antennes reçoivent des joints. Connecteurs, cordons et antennes sont sélectionnés. Rien n'est encore imprimé.</p></article>
     <article><time>2 janvier 2027 · v3.4</time><h3>Trous de fixation, sérigraphie et finition dorée</h3><p>Quatre trous M3, logo, repères des connecteurs et QR code vers cette page. Finition ENIG. Cette version part des fichiers de la v3.2, avec ses retouches du GPS : la prise U.FL du LoRa et sa piste y sont donc présentes, et les pistes 4G et GPS y font 0,17 mm.</p></article>
     <article><time>1er janvier 2027 · v3.3</time><h3>Une seule version de référence</h3><p>Deux jeux de fichiers existaient en parallèle. La version 3.3 les réunit : les retouches du GPS de la version 3.2 (résistance en série sur la commande d'alimentation, liaison série en 1 kΩ) et la suppression de la piste d'antenne LoRa.</p></article>
@@ -405,7 +407,7 @@ footer b{color:var(--texte)}
 
 <footer><div class="w">
   <p><b>Carte ANDY</b> — Projet Thierry, La Réunion. Conception sous KiCad, fabrication et assemblage prévus chez JLCPCB.</p>
-  <p>Dernière mise à jour : <b>2 janvier 2027</b> · version de la carte : <b>v3.4</b> · boîtier : <b>v1.4</b></p>
+  <p>Dernière mise à jour : <b>2 janvier 2027</b> · version de la carte : <b>v3.4</b> · boîtier : <b>v1.4, en évolution</b></p>
 </div></footer>
 
 </body>
