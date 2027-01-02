@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boîtier télémétrie ANDY, pour voiture de rallye</title>
-<meta name="description" content="Boîtier de télémétrie pour voiture de rallye : position, accélérations, données moteur et images, enregistrées à bord et transmises en 4G ou en LoRa. En cours de conception à La Réunion.">
+<title>Boîtier télémétrie ANDY</title>
+<meta name="description" content="Boîtier de télémétrie pour véhicules, machines et sites isolés : position, mouvements, capteurs, bus CAN et images, enregistrés sur place et transmis en 4G ou en LoRa. En cours de conception à La Réunion.">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20270102b">
+<link rel="stylesheet" href="style.css?v=20270102c">
 </head>
 <body>
 <nav><a class="nom" href="#haut">Boîtier télémétrie ANDY</a>
@@ -16,29 +16,38 @@
 <header id="haut">
   <div class="titre">
     <h1>Boîtier télémétrie ANDY</h1>
-    <p>Un boîtier de télémétrie pour voiture de rallye. Il est conçu pour relever la position, les accélérations et les données du moteur, filmer, tout garder à bord et transmettre à l'assistance en 4G ou en LoRa.</p>
+    <p>Un boîtier de télémétrie pour tout système à surveiller : véhicule, machine ou site isolé. Il est conçu pour continuer à mesurer et à enregistrer quand l'alimentation ou le réseau tombe.</p>
     <p><a href="applications.html">Six applications possibles</a></p>
     <p class="version">Conçu à La Réunion, autour de la Carte ANDY v3.5. En cours de conception, pas encore testé.</p>
   </div>
   <div class="objet"><img src="img/carte-recto.png" width="998" height="1198" alt="La Carte ANDY v3.5, qui se loge dans le boîtier"><img src="img/boitier-hero.png" width="579" height="463" alt="Boîtier télémétrie ANDY, noir à écritures rouges"></div>
 </header>
 <dl class="chiffres">
-  <div><dt>Mesure</dt><dd>GPS, accélérations, CAN, 4 capteurs 0-5 V</dd></div>
-  <div><dt>Garde à bord</dt><dd>Carte microSD</dd></div>
+  <div><dt>Mesure</dt><dd>GPS, mouvements, CAN, 4 capteurs 0-5 V</dd></div>
+  <div><dt>Enregistre</dt><dd>Carte microSD</dd></div>
   <div><dt>Transmet</dt><dd>4G, LoRa, Wi-Fi, Bluetooth</dd></div>
   <div><dt>Encombrement</dt><dd>146 × 118 × 63 mm</dd></div>
 </dl>
 
 <section id="fonctions">
   <h2>Ce que fait le boîtier</h2>
-  <p class="intro">Toutes les fonctions tiennent sur une seule carte électronique, la Carte ANDY, logée dans le boîtier. Les codes entre parenthèses sont les références du catalogue JLCPCB.</p>
+  <p class="intro">La continuité de service est l'objectif de conception : une coupure ne doit pas faire perdre les mesures. La carte contient de quoi y répondre.</p>
+  <table class="deuxcol"><thead><tr><th>Si</th><th>Ce que le matériel permet</th></tr></thead><tbody>
+<tr><td data-l="Si">Le 12 V coupe</td><td data-l="Prévu">la cellule 18650 prend le relais</td></tr>
+<tr><td data-l="Si">La 4G ne passe plus</td><td data-l="Prévu">les mesures restent sur la microSD, et le LoRa offre une deuxième voie radio</td></tr>
+<tr><td data-l="Si">Le réseau revient</td><td data-l="Prévu">les mesures gardées sur la microSD peuvent être renvoyées</td></tr>
+</tbody></table>
+  <ul class="att"><li><b>Un objectif, pas encore un résultat.</b> Le programme qui gère ces reprises reste à écrire, et l'autonomie sur la cellule n'est pas mesurée.</li>
+<li><b>Pas pour la sécurité des personnes.</b> Le boîtier n'est pas prévu pour un usage médical ni pour une fonction de sécurité.</li></ul>
+  <h3>Fonctions</h3>
+  <p class="petit">Tout tient sur une seule carte électronique, la Carte ANDY, logée dans le boîtier. Les codes entre parenthèses sont les références du catalogue JLCPCB.</p>
   <div class="fiches">
 <div><h3>Processeur</h3><p class="ref">ESP32-S3-WROOM-1-N16R8 (C2913202)</p><p>Wi-Fi et Bluetooth, 16 Mo de flash, 8 Mo de PSRAM. Se programme par l'USB-C.</p></div>
 <div><h3>4G et GPS</h3><p class="ref">SIMCom A7670E-FASE (C7435296)</p><p>Un seul modem pour les deux, avec support nano-SIM et deux prises d'antenne U.FL. Le GPS demande une antenne active. Prévu pour une SIM Orange Réunion.</p></div>
 <div><h3>LoRa 868 MHz</h3><p class="ref">Ai-Thinker Ra-01SH (C2764087)</p><p>Radio longue portée à base de SX1262, avec sa prise U.FL. Elle prend le relais là où la 4G ne passe pas.</p></div>
-<div><h3>Bus CAN</h3><p class="ref">SN65HVD230</p><p>Dialogue avec le calculateur moteur et les autres équipements de la voiture.</p></div>
+<div><h3>Bus CAN</h3><p class="ref">SN65HVD230</p><p>Dialogue avec un calculateur moteur, un automate ou tout équipement relié au même bus.</p></div>
 <div><h3>Caméra</h3><p class="ref">Connecteur FPC 24 broches, pas 0,5 mm</p><p>Pour une OV2640 ou une OV5640. Le boîtier est dessiné pour une OV2640, modèle exact à confirmer.</p></div>
-<div><h3>Accéléromètre et gyroscope</h3><p class="ref">ISM330DHCX</p><p>Six axes, gamme industrielle : accélérations, freinages, appuis en virage.</p></div>
+<div><h3>Accéléromètre et gyroscope</h3><p class="ref">ISM330DHCX</p><p>Six axes, gamme industrielle : accélérations, inclinaisons, chocs et vibrations.</p></div>
 <div><h3>Carte microSD</h3><p class="ref">Molex 104031-0811 (C585350)</p><p>Enregistre les mesures à bord. La carte s'insère par le bord gauche.</p></div>
 <div><h3>4 entrées analogiques</h3><p class="ref">ADS1115, 16 bits</p><p>Plage 0-5 V, pont diviseur et protection sur chaque voie. Pression, position, température.</p></div>
 <div><h3>8 sorties logiques</h3><p class="ref">TCA9534PWR (C783615)</p><p>Signaux 3,3 V, à l'état bas à la mise sous tension. Une charge 12 V demande un étage de puissance.</p></div>
@@ -79,7 +88,7 @@
   <div class="deux">
     <figure><img src="img/carte-verso.png" width="998" height="1198" loading="lazy" alt="Verso de la carte : logo, repères des connecteurs et QR code"><figcaption>Verso de la v3.5. Le QR code mène à cette page.</figcaption></figure>
     <div>
-      <p>Quatre trous M3 de 3,2 mm, non métallisés. Les repères des connecteurs sont imprimés sur les deux faces. Le logo réunit une puce, un piton et une route de rallye.</p>
+      <p>Quatre trous M3 de 3,2 mm, non métallisés. Les repères des connecteurs sont imprimés sur les deux faces. Le logo réunit une puce, un piton et une route en lacets.</p>
       <table class=""><thead><tr><th>Trou</th><th>x (mm)</th><th>y (mm)</th></tr></thead><tbody>
 <tr><td data-l="Trou">1</td><td data-l="x (mm)">36</td><td data-l="y (mm)">3,5</td></tr>
 <tr><td data-l="Trou">2</td><td data-l="x (mm)">9,6</td><td data-l="y (mm)">47,9</td></tr>
@@ -170,7 +179,7 @@
   <figure><img src="img/boitier-ouvert.png" width="1237" height="501" loading="lazy" alt="Intérieur du boîtier sans la carte, avec la cellule 18650"><figcaption>L'intérieur sans la carte, étape v1.3, avant l'ajout de la selle d'arceau. En bleu, la cellule 18650.</figcaption></figure>
   <table class="deuxcol"><thead><tr><th>Élément</th><th>Version 1.5</th></tr></thead><tbody>
 <tr><td data-l="Élément">Encombrement</td><td data-l="Version 1.5">146 × 118 × 63 mm, pattes comprises, hors vis, prises SMA et presse-étoupe</td></tr>
-<tr><td data-l="Élément">Arceau</td><td data-l="Version 1.5">selle pour tube de 38 à 50 mm, perpendiculaire à l'objectif, avec deux passages pour colliers Colson de 9 mm. Montage possible à l'envers.</td></tr>
+<tr><td data-l="Élément">Tube ou arceau</td><td data-l="Version 1.5">selle pour tube de 38 à 50 mm, perpendiculaire à l'objectif, avec deux passages pour colliers Colson de 9 mm. Montage possible à l'envers.</td></tr>
 <tr><td data-l="Élément">Pattes</td><td data-l="Version 1.5">quatre trous M5, entraxes 130 × 83 mm</td></tr>
 <tr><td data-l="Élément">Rotule</td><td data-l="Version 1.5">perçage standard AMPS, 38,1 × 30,2 mm, quatre inserts M4</td></tr>
 <tr><td data-l="Élément">Caméra</td><td data-l="Version 1.5">à l’intérieur, derrière un hublot en verre de 25 mm</td></tr>
@@ -190,8 +199,8 @@
 
 <section id="alimentation">
   <h2>Alimentation et choix de conception</h2>
-  <p class="intro">Trois sources possibles, avec bascule de l'une à l'autre : le 12 V de la voiture, le 5 V de l'USB-C et une cellule 18650.</p>
-  <ul class=""><li><b>12 V voiture protégé</b>, pris sur le réseau de bord.</li>
+  <p class="intro">Trois sources possibles, avec bascule de l'une à l'autre : une alimentation 12 V, le 5 V de l'USB-C et une cellule 18650.</p>
+  <ul class=""><li><b>Entrée 12 V protégée</b>, prise par exemple sur le réseau de bord d'un véhicule.</li>
 <li><b>Cellule 18650</b> sur deux plots à souder, chargée à 0,5 A, avec circuit de protection.</li>
 <li><b>Régulateur 3,3 V de 1 A</b> (TLV75733PDBVR, C485517), pour le Wi-Fi, le LoRa et la caméra ensemble.</li>
 <li><b>Tension batterie</b> mesurée par le processeur.</li>
@@ -222,8 +231,9 @@
   <ul class="att"><li><b>Sens de la nappe caméra</b>, avec la caméra retenue, avant de la brancher.</li>
 <li><b>Liaison LoRa :</b> essai radio entre deux cartes.</li>
 <li><b>Protection de la 18650 :</b> seuil estimé entre 1,5 et 2,5 A. Tenue de la tension à mesurer pendant l'accrochage du modem.</li>
+<li><b>Continuité de service :</b> programme de reprise à écrire, coupures d'alimentation et de réseau à essayer.</li>
 <li><b>Étage 12 V :</b> jamais essayé.</li>
-<li><b>Boîtier :</b> validation du dessin, impression, essai à l'eau, essai sur la voiture.</li>
+<li><b>Boîtier :</b> validation du dessin, impression, essai à l'eau, essai en conditions réelles.</li>
 </ul>
 </section>
 
@@ -231,6 +241,7 @@
   <h2>Journal des évolutions</h2>
   <div class="journal">
 <!-- JOURNAL : ajouter la nouvelle entrée ici, en premier -->
+<article><time>2 janvier 2027 · projet</time><div><h3>Un boîtier de télémétrie pour tout système</h3><p>Le projet né pour le rallye s'ouvre aux machines et aux sites isolés. La continuité de service devient l'objectif de conception.</p></div></article>
 <article><time>2 janvier 2027 · boîtier v1.5</time><div><h3>Trois façons de fixer le boîtier</h3><p>Une selle pour arceau avec passages pour Colson, quatre pattes M5 et un perçage AMPS pour rotule. Le couvercle porte le nouveau nom. Le boîtier accepte la carte v3.5.</p></div></article>
 <article><time>2 janvier 2027 · v3.5</time><div><h3>Prise LoRa rapprochée du module</h3><p>La piste d'antenne LoRa passe d'environ 33 mm à 3,4 mm, tout entière sur le dessus de la carte. Le tracé de la v3.4, en partie sur une couche interne, pouvait réduire la portée. Trous de fixation, sérigraphie et composants ne changent pas.</p></div></article>
 <article><time>2 janvier 2027 · boîtier</time><div><h3>Le boîtier devient « Boîtier télémétrie ANDY »</h3><p>La carte garde son nom, Carte ANDY. Des fixations pour l'arceau sont en cours d'ajout au dessin.</p></div></article>
