@@ -15,15 +15,15 @@ nav .nom{font-weight:800;margin-right:auto}
 
 header{background:var(--jaune);display:grid;grid-template-columns:5fr 6fr;gap:4vw;overflow:hidden;min-height:min(640px,78vh)}
 .titre{align-self:center;padding:48px 0}
-h1{font-size:clamp(56px,10.5vw,168px);font-weight:900;font-stretch:80%;line-height:.84;letter-spacing:-.025em}
+h1{font-size:clamp(50px,7.6vw,124px);font-weight:900;font-stretch:80%;line-height:.84;letter-spacing:-.025em}
 .titre p{font-size:clamp(18px,1.7vw,23px);line-height:1.35;max-width:28em;margin-top:26px}
 .titre .version{font-size:16px;margin-top:40px}
 .objet{position:relative}
-.objet img{position:absolute;width:min(62%,470px);box-shadow:12px 14px 0 rgba(0,0,0,.16)}
-.objet img:first-child{right:0;top:44px;transform:rotate(7deg)}
-.objet img:last-child{left:0;top:96px;transform:rotate(-5deg)}
+.objet img{position:absolute}
+.objet img:first-child{width:min(46%,350px);right:0;top:36px;transform:rotate(8deg);box-shadow:12px 14px 0 rgba(0,0,0,.16)}
+.objet img:last-child{width:min(104%,820px);left:-6%;bottom:22px}
 
-.chiffres{display:grid;grid-template-columns:1fr 1fr 1fr 2fr;background:var(--noir);color:#fff}
+.chiffres{display:grid;grid-template-columns:5fr 3fr 4fr 3fr;background:var(--noir);color:#fff}
 .chiffres div{padding:18px 18px 18px 0}
 .chiffres dt{font-size:14px;color:#bbb}
 .chiffres dd{font-size:clamp(19px,1.9vw,26px);font-weight:700;font-stretch:88%;line-height:1.2}
@@ -134,8 +134,7 @@ ol.etapes li{padding:5px 0}
   section>h2{position:static;margin-bottom:16px;font-size:34px}
   header{grid-template-columns:1fr;gap:0;min-height:0}
   .titre{padding:36px 0 8px}
-  .objet{height:min(104vw,620px)}
-  .objet img{width:min(58%,420px)}
+  .objet{height:min(100vw,640px)}
   .chiffres{grid-template-columns:1fr 1fr}
   header.app .titre{padding-bottom:28px}
 }
