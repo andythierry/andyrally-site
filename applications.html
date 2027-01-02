@@ -3,130 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carte ANDY — six applications possibles</title>
+<title>Carte ANDY, six applications possibles</title>
 <meta name="description" content="Six applications complètes de la Carte ANDY : télémétrie rallye, enregistreur de données, alertes pilote, traceur, caméra, liaison assistance LoRa. Schémas de branchement et maquettes de l'application mobile.">
-<style>
-:root{--fond:#0c1210;--fond2:#121b18;--carte:#16211d;--trait:#263a33;--texte:#e6efe9;--doux:#9db3a9;--vert:#2fbf83;--vert2:#1b6e4d;--cuivre:#e8a33d;--rouge:#e5604c;--bleu:#5aa9e6;--violet:#c58af9;--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-a{color:var(--vert)}
-.w{max-width:1040px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:5;background:rgba(12,18,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
-nav .w{display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
-nav .w::-webkit-scrollbar{display:none}
-nav b{font-family:var(--mono);color:var(--cuivre);letter-spacing:.04em}
-nav a{color:var(--doux);text-decoration:none;font-size:14px}
-header{padding:48px 0 34px;border-bottom:1px solid var(--trait);background:radial-gradient(900px 380px at 85% -10%,rgba(47,191,131,.18),transparent 60%)}
-.sur{font-family:var(--mono);font-size:13px;color:var(--cuivre);letter-spacing:.14em;text-transform:uppercase}
-h1{font-size:clamp(34px,7vw,60px);line-height:1.05;margin:10px 0 14px;letter-spacing:-.02em}
-h1 span{color:var(--vert)}
-.chapo{font-size:clamp(17px,2.4vw,20px);color:var(--doux);max-width:680px;margin:0 0 22px}
-.avis{border:1px solid var(--cuivre);border-left-width:3px;border-radius:10px;padding:12px 16px;color:var(--doux);font-size:15px;max-width:760px}
-.avis b{color:var(--cuivre)}
-.som{display:grid;grid-template-columns:1fr;gap:8px;margin-top:24px}
-.som a{display:flex;gap:12px;align-items:center;background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--texte)}
-.som a em{font-style:normal;font-family:var(--mono);color:var(--cuivre);font-size:13px}
-section{padding:48px 0;border-bottom:1px solid var(--trait)}
-h2{font-size:clamp(24px,4vw,32px);margin:0 0 6px;letter-spacing:-.01em}
-h2 em{font-style:normal;font-family:var(--mono);font-size:14px;color:var(--cuivre);margin-right:10px;vertical-align:middle}
-h3{font-size:17px;margin:26px 0 10px}
-.intro{color:var(--doux);max-width:720px;margin:0 0 8px}
-.puces{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
-.puces span{font-family:var(--mono);font-size:12px;border:1px solid var(--trait);border-radius:999px;padding:2px 10px;color:var(--vert);background:var(--fond2)}
-ol.etapes{margin:0;padding-left:22px;color:var(--doux);font-size:15px;display:grid;gap:6px}
-ol.etapes b,ul.mat b{color:var(--texte)}
-ul.mat{margin:0;padding-left:20px;color:var(--doux);font-size:15px;display:grid;gap:4px}
-.cab{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:10px;overflow-x:auto}
-.cab svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
-.note{color:var(--doux);font-size:13px;margin:8px 0 0}
-.tels{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.tel{width:212px;flex:none}
-.tel .ec{height:400px;border:7px solid #05080a;border-radius:30px;background:#0a0f0d;box-shadow:0 0 0 1px var(--trait),0 18px 40px rgba(0,0,0,.45);position:relative;overflow:hidden;font-size:12px;line-height:1.35}
-.tel.ios .ec::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:62px;height:16px;border-radius:10px;background:#05080a;z-index:2}
-.tel.and .ec::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:#05080a;z-index:2}
-.tel.and .ec{border-radius:20px}
-.tel figcaption{text-align:center;color:var(--doux);font-size:12px;margin-top:8px}
-.ab{padding:30px 12px 8px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c2a25}
-.ab small{font-weight:400;color:var(--vert);font-size:10px}
-.corps{padding:10px 12px;display:grid;gap:8px}
-.tu{background:#131d19;border:1px solid #21312b;border-radius:10px;padding:8px 10px}
-.tu small{display:block;color:var(--doux);font-size:10px}
-.tu b{font-family:var(--mono);font-size:19px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.plan{height:132px;border-radius:10px;border:1px solid #21312b;background:
- linear-gradient(115deg,transparent 46%,#2a3d36 46% 49%,transparent 49%),
- linear-gradient(20deg,transparent 58%,#24352f 58% 60%,transparent 60%),#10201a;position:relative}
-.plan i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cuivre);box-shadow:0 0 0 5px rgba(232,163,61,.25)}
-.courbe{height:88px;border-radius:10px;border:1px solid #21312b;background:#10201a;padding:4px}
-.courbe svg{width:100%;height:100%}
-.lig{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #1c2a25;font-size:11.5px}
-.lig:last-child{border:0}
-.lig span:last-child{color:var(--doux);font-family:var(--mono);font-size:10.5px}
-.ok{color:var(--vert)}.al{color:var(--rouge)}.cu{color:var(--cuivre)}
-.leds{display:flex;gap:5px;justify-content:center;padding:6px 0}
-.leds i{width:20px;height:20px;border-radius:50%;background:#1d2a25;border:1px solid #2b3d36}
-.leds i.v{background:var(--vert)}.leds i.o{background:var(--cuivre)}.leds i.r{background:var(--rouge)}
-.bt{display:block;text-align:center;border-radius:10px;padding:8px;background:var(--vert2);border:1px solid var(--vert);font-weight:600}
-.bt.gris{background:#131d19;border-color:#21312b;font-weight:400;color:var(--doux)}
-.vignettes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.vignettes i{aspect-ratio:1;border-radius:6px;background:linear-gradient(160deg,#25443a,#12201b 60%,#2f2a1c)}
-.bulle{border-radius:12px;padding:7px 10px;max-width:86%;font-size:11.5px}
-.bulle.r{background:#131d19;border:1px solid #21312b}
-.bulle.e{background:var(--vert2);margin-left:auto}
-.gm{height:132px;border-radius:50%;aspect-ratio:1;margin:0 auto;border:1px solid #2b3d36;background:radial-gradient(circle,transparent 32%,#1b2a25 33% 34%,transparent 35% 65%,#1b2a25 66% 67%,transparent 68%),#10201a;position:relative}
-.gm i{position:absolute;left:62%;top:34%;width:12px;height:12px;border-radius:50%;background:var(--rouge)}
-.grille{display:grid;grid-template-columns:1fr;gap:12px}
-.bloc{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:16px 18px}
-.bloc h3{margin:0 0 4px}
-.bloc p{margin:6px 0 0;color:var(--doux);font-size:15px}
-footer{padding:30px 0 50px;color:var(--doux);font-size:14px}
-footer b{color:var(--texte)}
-@media(min-width:720px){.som{grid-template-columns:1fr 1fr}.deux{display:grid;grid-template-columns:1fr 1fr;gap:28px}.grille{grid-template-columns:repeat(3,1fr)}}
-</style>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20270102">
 </head>
 <body>
 
-<nav><div class="w">
-  <b>Carte ANDY</b>
-  <a href="index.html">← La carte</a>
-  <a href="#a1">Télémétrie</a>
-  <a href="#a2">Enregistreur</a>
-  <a href="#a3">Alertes pilote</a>
-  <a href="#a4">Traceur</a>
-  <a href="#a5">Caméra</a>
-  <a href="#a6">Assistance LoRa</a>
-  <a href="#app">Application mobile</a>
-</div></nav>
+<nav><a class="nom" href="index.html">Carte ANDY</a>
+  <a href="index.html">La carte</a> <a href="#a1">Télémétrie</a> <a href="#a2">Enregistreur</a> <a href="#a3">Alertes pilote</a> <a href="#a4">Traceur</a> <a href="#a5">Caméra</a> <a href="#a6">Assistance LoRa</a> <a href="#app">Application mobile</a>
+</nav>
 
-<header><div class="w">
-  <div class="sur">Projet Thierry · applications</div>
-  <h1>Six applications <span>possibles</span></h1>
-  <p class="chapo">Ce que la Carte ANDY peut faire dans une voiture de rallye, application par application : le matériel à ajouter, le schéma de branchement, le fonctionnement et l'écran correspondant sur téléphone.</p>
-  <p class="avis"><b>À lire avant tout.</b> Ce sont des applications possibles, pas des réalisations. La carte n'est pas encore fabriquée : il n'existe donc ni photo, ni programme, ni application mobile. Les écrans de téléphone sont des maquettes et les images sont des dessins. Chaque branchement sera à valider sur la carte réelle.</p>
-  <div class="som">
-    <a href="#a1"><em>01</em>Télémétrie rallye en direct</a>
-    <a href="#a2"><em>02</em>Enregistreur de données moteur</a>
-    <a href="#a3"><em>03</em>Alertes pilote et rampe de passage de vitesse</a>
-    <a href="#a4"><em>04</em>Traceur de la voiture</a>
-    <a href="#a5"><em>05</em>Caméra et photos géolocalisées</a>
-    <a href="#a6"><em>06</em>Liaison assistance par LoRa</a>
-  </div>
-</div></header>
+<header class="app">
+  <div class="titre"><h1>Six applications possibles</h1>
+    <p>Pour chacune : le matériel à ajouter, le branchement, le fonctionnement et l'écran sur téléphone.</p></div>
+  <ol class="som"><li><a href="#a1">Télémétrie rallye en direct</a></li><li><a href="#a2">Enregistreur de données moteur</a></li><li><a href="#a3">Alertes pilote et rampe de passage de vitesse</a></li><li><a href="#a4">Traceur de la voiture</a></li><li><a href="#a5">Caméra et photos géolocalisées</a></li><li><a href="#a6">Liaison assistance par LoRa</a></li></ol>
+</header>
+<p class="avis"><b>Rien de tout cela n'existe encore.</b> La carte n'est pas testée, le programme et l'application mobile restent à écrire. Les écrans de téléphone sont des maquettes, avec des valeurs d'exemple. Chaque branchement sera à valider sur la carte réelle.</p>
 
 <!-- ===================== 01 ===================== -->
-<section id="a1"><div class="w">
-  <h2><em>01</em>Télémétrie rallye en direct</h2>
-  <p class="intro">L'assistance suit la voiture en spéciale : position, vitesse, accélérations et données du calculateur, envoyées en 4G vers un serveur, puis affichées sur le téléphone.</p>
-  <div class="puces"><span>4G</span><span>GPS</span><span>centrale inertielle</span><span>CAN</span><span>microSD</span></div>
+<section id="a1">
+  <h2>Télémétrie rallye en direct</h2>
+  <p class="intro">L'assistance suit la voiture en spéciale : position, vitesse, accélérations et données du calculateur, envoyées en 4G vers un serveur, puis affichées sur le téléphone.</p>
+  <p class="ref">Utilise : 4G, GPS, centrale inertielle, CAN, microSD</p>
   <div class="deux">
     <div>
       <h3>Matériel à ajouter</h3>
       <ul class="mat">
         <li><b>Carte SIM</b> nano, avec forfait de données.</li>
         <li><b>Antennes</b> 4G et GPS active, sur prises U.FL.</li>
-        <li><b>Cellule 18650</b> : le modem en dépend.</li>
-        <li><b>Fusible</b> en ligne sur le fil 12 V.</li>
+        <li><b>Cellule 18650</b> : le modem en dépend.</li>
+        <li><b>Fusible</b> en ligne sur le fil 12 V.</li>
       </ul>
       <h3>Fonctionnement</h3>
       <ol class="etapes">
@@ -138,59 +45,59 @@ footer b{color:var(--texte)}
     </div>
     <div>
       <h3>Branchement</h3>
-      <div class="cab" data-cab='[["12 V après contact","par fusible","J2 · 12 V","p"],["Masse châssis","","J2 · GND","m"],["18650 borne −","","J2 · B−","b"],["18650 borne +","","J2 · B+","b"],["CAN H du calculateur","","J14-1 · CAN H","c"],["CAN L du calculateur","","J14-2 · CAN L","c"],["Antenne 4G","U.FL","prise 4G","r"],["Antenne GPS active","U.FL","prise GPS","r"]]'></div>
+      <div class="cab" data-cab='[["12 V après contact","par fusible","J2 · 12 V","p"],["Masse châssis","","J2 · GND","m"],["18650 borne −","","J2 · B−","b"],["18650 borne +","","J2 · B+","b"],["CAN H du calculateur","","J14-1 · CAN H","c"],["CAN L du calculateur","","J14-2 · CAN L","c"],["Antenne 4G","U.FL","prise 4G","r"],["Antenne GPS active","U.FL","prise GPS","r"]]'></div>
     </div>
   </div>
   <h3>Sur le téléphone</h3>
   <div class="tels">
     <figure class="tel and"><div class="ec">
-      <div class="ab">En direct <small>● 4G</small></div>
+      <div class="ab">En direct <small>4G</small></div>
       <div class="corps">
         <div class="plan"><i style="left:48%;top:52%"></i></div>
         <div class="g2"><div class="tu"><small>Vitesse</small><b>112</b> km/h</div><div class="tu"><small>Régime</small><b>6 450</b></div></div>
         <div class="g2"><div class="tu"><small>Eau</small><b>88</b> °C</div><div class="tu"><small>Batterie</small><b>13,9</b> V</div></div>
-      </div></div><figcaption>Maquette Android — suivi en direct</figcaption></figure>
+      </div></div><figcaption>Android, suivi en direct</figcaption></figure>
     <figure class="tel ios"><div class="ec">
-      <div class="ab">Accélérations <small>● 4G</small></div>
+      <div class="ab">Accélérations <small>4G</small></div>
       <div class="corps">
         <div class="gm"><i></i></div>
         <div class="g2"><div class="tu"><small>Latéral</small><b>1,1</b> g</div><div class="tu"><small>Freinage</small><b>0,7</b> g</div></div>
         <div class="tu"><small>Dernier point reçu</small>il y a 1 s</div>
-      </div></div><figcaption>Maquette iOS — accélérations</figcaption></figure>
+      </div></div><figcaption>iPhone, accélérations</figcaption></figure>
   </div>
-</div></section>
+</section>
 
 <!-- ===================== 02 ===================== -->
-<section id="a2"><div class="w">
-  <h2><em>02</em>Enregistreur de données moteur</h2>
-  <p class="intro">Une boîte noire pour la mise au point : capteurs de pression et de position, trames CAN et accélérations enregistrés à haute cadence sur la microSD, puis relus sur le téléphone.</p>
-  <div class="puces"><span>4 entrées 0-5 V</span><span>CAN</span><span>centrale inertielle</span><span>microSD</span><span>Wi-Fi</span></div>
+<section id="a2">
+  <h2>Enregistreur de données moteur</h2>
+  <p class="intro">Une boîte noire pour la mise au point : capteurs de pression et de position, trames CAN et accélérations enregistrés à haute cadence sur la microSD, puis relus sur le téléphone.</p>
+  <p class="ref">Utilise : 4 entrées 0-5 V, CAN, centrale inertielle, microSD, Wi-Fi</p>
   <div class="deux">
     <div>
       <h3>Matériel à ajouter</h3>
       <ul class="mat">
-        <li><b>Capteurs 0-5 V à trois fils</b> : pression d'huile, pression d'essence, position papillon.</li>
+        <li><b>Capteurs 0-5 V à trois fils</b> : pression d'huile, pression d'essence, position papillon.</li>
         <li><b>Carte microSD.</b></li>
         <li><b>Embase J12</b> et son connecteur à verrou.</li>
       </ul>
       <h3>Fonctionnement</h3>
       <ol class="etapes">
-        <li>Chaque capteur est alimenté en 5 V par la carte et renvoie son signal sur une entrée.</li>
+        <li>Chaque capteur est alimenté en 5 V par la carte et renvoie son signal sur une entrée.</li>
         <li>La carte horodate les mesures et les écrit dans un fichier par roulage.</li>
         <li>À l'arrêt, le téléphone se connecte en Wi-Fi et télécharge le roulage.</li>
         <li>Les courbes se superposent pour comparer deux passages.</li>
       </ol>
-      <p class="note">Une sonde de température à deux fils (résistive) demande une résistance de rappel en plus : elle ne se branche pas directement.</p>
+      <p class="note">Une sonde de température à deux fils (résistive) demande une résistance de rappel en plus : elle ne se branche pas directement.</p>
     </div>
     <div>
       <h3>Branchement</h3>
-      <div class="cab" data-cab='[["Pression d&apos;huile","signal","J12-1 · AI0","s"],["Pression d&apos;essence","signal","J12-2 · AI1","s"],["Position papillon","signal","J12-3 · AI2","s"],["Libre","","J12-4 · AI3","s"],["+ des trois capteurs","","J12-5 · +5 V","p"],["− des trois capteurs","","J12-6 · GND","m"],["CAN H du calculateur","","J14-1 · CAN H","c"],["CAN L du calculateur","","J14-2 · CAN L","c"]]'></div>
+      <div class="cab" data-cab='[["Pression d&apos;huile","signal","J12-1 · AI0","s"],["Pression d&apos;essence","signal","J12-2 · AI1","s"],["Position papillon","signal","J12-3 · AI2","s"],["Libre","","J12-4 · AI3","s"],["+ des trois capteurs","","J12-5 · +5 V","p"],["− des trois capteurs","","J12-6 · GND","m"],["CAN H du calculateur","","J14-1 · CAN H","c"],["CAN L du calculateur","","J14-2 · CAN L","c"]]'></div>
     </div>
   </div>
   <h3>Sur le téléphone</h3>
   <div class="tels">
     <figure class="tel and"><div class="ec">
-      <div class="ab">Roulages <small>● Wi-Fi</small></div>
+      <div class="ab">Roulages <small>Wi-Fi</small></div>
       <div class="corps">
         <div class="lig"><span>Spéciale 3</span><span>6 min 12</span></div>
         <div class="lig"><span>Spéciale 2</span><span>4 min 48</span></div>
@@ -198,22 +105,22 @@ footer b{color:var(--texte)}
         <div class="lig"><span>Essai parc</span><span>1 min 05</span></div>
         <span class="bt">Télécharger</span>
         <span class="bt gris">Exporter en CSV</span>
-      </div></div><figcaption>Maquette Android — liste des roulages</figcaption></figure>
+      </div></div><figcaption>Android, liste des roulages</figcaption></figure>
     <figure class="tel ios"><div class="ec">
       <div class="ab">Spéciale 3</div>
       <div class="corps">
-        <div class="courbe"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline fill="none" stroke="#e8a33d" stroke-width="1.2" points="0,30 10,26 20,12 30,10 40,22 50,8 60,9 70,24 80,11 90,13 100,20"/></svg></div>
-        <div class="courbe"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline fill="none" stroke="#2fbf83" stroke-width="1.2" points="0,14 15,13 30,15 45,14 55,22 60,15 75,13 90,14 100,13"/></svg></div>
+        <div class="courbe"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline fill="none" stroke="#111" stroke-width="1.2" points="0,30 10,26 20,12 30,10 40,22 50,8 60,9 70,24 80,11 90,13 100,20"/></svg></div>
+        <div class="courbe"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline fill="none" stroke="#c81e1e" stroke-width="1.2" points="0,14 15,13 30,15 45,14 55,22 60,15 75,13 90,14 100,13"/></svg></div>
         <div class="g2"><div class="tu"><small class="cu">Papillon</small><b>84</b> %</div><div class="tu"><small class="ok">Huile</small><b>4,6</b> bar</div></div>
-      </div></div><figcaption>Maquette iOS — courbes d'un roulage</figcaption></figure>
+      </div></div><figcaption>iPhone, courbes d'un roulage</figcaption></figure>
   </div>
-</div></section>
+</section>
 
 <!-- ===================== 03 ===================== -->
-<section id="a3"><div class="w">
-  <h2><em>03</em>Alertes pilote et rampe de passage de vitesse</h2>
-  <p class="intro">La carte surveille le moteur et prévient le pilote : une rampe de LED pour le régime, un voyant et un avertisseur sonore si la pression d'huile chute ou si l'eau chauffe.</p>
-  <div class="puces"><span>8 sorties 3,3 V</span><span>CAN</span><span>entrées 0-5 V</span><span>Qwiic</span><span>Bluetooth</span></div>
+<section id="a3">
+  <h2>Alertes pilote et rampe de passage de vitesse</h2>
+  <p class="intro">La carte surveille le moteur et prévient le pilote : une rampe de LED pour le régime, un voyant et un avertisseur sonore si la pression d'huile chute ou si l'eau chauffe.</p>
+  <p class="ref">Utilise : 8 sorties 3,3 V, CAN, entrées 0-5 V, Qwiic, Bluetooth</p>
   <div class="deux">
     <div>
       <h3>Matériel à ajouter</h3>
@@ -226,10 +133,10 @@ footer b{color:var(--texte)}
       <ol class="etapes">
         <li>Le régime arrive par le bus CAN.</li>
         <li>Les LED s'allument une à une à l'approche du régime de passage.</li>
-        <li>Pression d'huile ou température hors seuil : voyant rouge et avertisseur.</li>
+        <li>Pression d'huile ou température hors seuil : voyant rouge et avertisseur.</li>
         <li>Les seuils se règlent depuis le téléphone, en Bluetooth.</li>
       </ol>
-      <p class="note">Les sorties sont des signaux logiques 3,3 V. Elles allument une LED, pas une ampoule ni un relais : pour une charge 12 V, il faut un module de puissance entre les deux.</p>
+      <p class="note">Les sorties sont des signaux logiques 3,3 V. Elles allument une LED, pas une ampoule ni un relais : pour une charge 12 V, il faut un module de puissance entre les deux.</p>
     </div>
     <div>
       <h3>Branchement</h3>
@@ -239,60 +146,60 @@ footer b{color:var(--texte)}
   <h3>Sur le téléphone</h3>
   <div class="tels">
     <figure class="tel and"><div class="ec">
-      <div class="ab">Seuils <small>● Bluetooth</small></div>
+      <div class="ab">Seuils <small>Bluetooth</small></div>
       <div class="corps">
         <div class="lig"><span>Première LED</span><span>5 800 tr/min</span></div>
         <div class="lig"><span>Passage</span><span>7 000 tr/min</span></div>
         <div class="lig"><span>Huile mini</span><span>1,5 bar</span></div>
         <div class="lig"><span>Eau maxi</span><span>105 °C</span></div>
         <span class="bt">Envoyer à la carte</span>
-      </div></div><figcaption>Maquette Android — réglage des seuils</figcaption></figure>
+      </div></div><figcaption>Android, réglage des seuils</figcaption></figure>
     <figure class="tel ios"><div class="ec">
-      <div class="ab">Aperçu <small>● Bluetooth</small></div>
+      <div class="ab">Aperçu <small>Bluetooth</small></div>
       <div class="corps">
         <div class="leds"><i class="v"></i><i class="v"></i><i class="o"></i><i class="o"></i><i></i></div>
         <div class="tu"><small>Régime</small><b>6 620</b> tr/min</div>
         <div class="g2"><div class="tu"><small>Huile</small><b class="ok">4,2</b> bar</div><div class="tu"><small>Eau</small><b class="al">108</b> °C</div></div>
-        <div class="tu al">Alerte : température d'eau</div>
-      </div></div><figcaption>Maquette iOS — aperçu en direct</figcaption></figure>
+        <div class="tu al">Alerte : température d'eau</div>
+      </div></div><figcaption>iPhone, aperçu en direct</figcaption></figure>
   </div>
-</div></section>
+</section>
 
 <!-- ===================== 04 ===================== -->
-<section id="a4"><div class="w">
-  <h2><em>04</em>Traceur de la voiture</h2>
-  <p class="intro">Voiture sur la remorque, au parc fermé ou au garage : la carte veille sur sa cellule 18650 et signale tout déplacement, avec la position.</p>
-  <div class="puces"><span>4G</span><span>GPS</span><span>centrale inertielle</span><span>18650</span></div>
+<section id="a4">
+  <h2>Traceur de la voiture</h2>
+  <p class="intro">Voiture sur la remorque, au parc fermé ou au garage : la carte veille sur sa cellule 18650 et signale tout déplacement, avec la position.</p>
+  <p class="ref">Utilise : 4G, GPS, centrale inertielle, 18650</p>
   <div class="deux">
     <div>
       <h3>Matériel à ajouter</h3>
       <ul class="mat">
         <li><b>Carte SIM</b> et <b>antennes</b> 4G et GPS.</li>
-        <li><b>Cellule 18650</b>, rechargée par le 12 V quand la voiture roule.</li>
+        <li><b>Cellule 18650</b>, rechargée par le 12 V quand la voiture roule.</li>
       </ul>
       <h3>Fonctionnement</h3>
       <ol class="etapes">
         <li>Contact coupé, la carte passe en veille et se réveille à intervalle régulier.</li>
-        <li>Elle interroge l'accéléromètre : un mouvement déclenche le GPS.</li>
+        <li>Elle interroge l'accéléromètre : un mouvement déclenche le GPS.</li>
         <li>Si la voiture sort de la zone définie, le téléphone reçoit une alerte.</li>
         <li>Une position est envoyée chaque minute tant que la voiture bouge.</li>
       </ol>
-      <p class="note">L'autonomie sur la cellule n'est pas connue : l'accéléromètre n'a pas de broche de réveil, la carte doit donc se réveiller elle-même. À mesurer sur la carte réelle.</p>
+      <p class="note">L'autonomie sur la cellule n'est pas connue : l'accéléromètre n'a pas de broche de réveil, la carte doit donc se réveiller elle-même. À mesurer sur la carte réelle.</p>
     </div>
     <div>
       <h3>Branchement</h3>
-      <div class="cab" data-cab='[["12 V permanent","par fusible","J2 · 12 V","p"],["Masse châssis","","J2 · GND","m"],["18650 borne −","","J2 · B−","b"],["18650 borne +","","J2 · B+","b"],["Antenne 4G","U.FL","prise 4G","r"],["Antenne GPS active","U.FL","prise GPS","r"]]'></div>
+      <div class="cab" data-cab='[["12 V permanent","par fusible","J2 · 12 V","p"],["Masse châssis","","J2 · GND","m"],["18650 borne −","","J2 · B−","b"],["18650 borne +","","J2 · B+","b"],["Antenne 4G","U.FL","prise 4G","r"],["Antenne GPS active","U.FL","prise GPS","r"]]'></div>
     </div>
   </div>
   <h3>Sur le téléphone</h3>
   <div class="tels">
     <figure class="tel and"><div class="ec">
-      <div class="ab">Ma voiture <small>● en veille</small></div>
+      <div class="ab">Ma voiture <small>en veille</small></div>
       <div class="corps">
         <div class="plan"><i style="left:30%;top:40%"></i></div>
         <div class="tu"><small>Dernière position</small>il y a 12 min</div>
         <div class="g2"><div class="tu"><small>Cellule</small><b>3,9</b> V</div><div class="tu"><small>Zone</small><b class="ok">OK</b></div></div>
-      </div></div><figcaption>Maquette Android — position</figcaption></figure>
+      </div></div><figcaption>Android, position</figcaption></figure>
     <figure class="tel ios"><div class="ec">
       <div class="ab">Alertes</div>
       <div class="corps">
@@ -300,15 +207,15 @@ footer b{color:var(--texte)}
         <div class="tu"><small>Hier, 18:40</small>Voiture immobile, veille</div>
         <div class="tu"><small>Hier, 17:55</small>Contact coupé</div>
         <span class="bt">Voir sur la carte</span>
-      </div></div><figcaption>Maquette iOS — alertes</figcaption></figure>
+      </div></div><figcaption>iPhone, alertes</figcaption></figure>
   </div>
-</div></section>
+</section>
 
 <!-- ===================== 05 ===================== -->
-<section id="a5"><div class="w">
-  <h2><em>05</em>Caméra et photos géolocalisées</h2>
-  <p class="intro">Une petite caméra sur nappe prend des images horodatées et positionnées : reconnaissances, contrôle d'un point de la voiture, image en direct au parc d'assistance.</p>
-  <div class="puces"><span>caméra</span><span>GPS</span><span>microSD</span><span>Wi-Fi</span><span>2 entrées-sorties rapides</span></div>
+<section id="a5">
+  <h2>Caméra et photos géolocalisées</h2>
+  <p class="intro">Une petite caméra sur nappe prend des images horodatées et positionnées : reconnaissances, contrôle d'un point de la voiture, image en direct au parc d'assistance.</p>
+  <p class="ref">Utilise : caméra, GPS, microSD, Wi-Fi, 2 entrées-sorties rapides</p>
   <div class="deux">
     <div>
       <h3>Matériel à ajouter</h3>
@@ -319,11 +226,11 @@ footer b{color:var(--texte)}
       </ul>
       <h3>Fonctionnement</h3>
       <ol class="etapes">
-        <li>Un appui sur le bouton prend une photo ; la LED confirme.</li>
+        <li>Un appui sur le bouton prend une photo ; la LED confirme.</li>
         <li>La photo est enregistrée avec l'heure et la position GPS.</li>
         <li>En Wi-Fi, le téléphone affiche l'image en direct et la galerie.</li>
       </ol>
-      <p class="note">Ce n'est pas une caméra embarquée haute définition : ces capteurs donnent des photos et une vidéo de faible cadence. Le sens de la nappe reste à fixer selon la caméra retenue.</p>
+      <p class="note">Ces capteurs donnent des photos et une vidéo de faible cadence. Le sens de la nappe reste à fixer selon la caméra retenue.</p>
     </div>
     <div>
       <h3>Branchement</h3>
@@ -333,33 +240,33 @@ footer b{color:var(--texte)}
   <h3>Sur le téléphone</h3>
   <div class="tels">
     <figure class="tel and"><div class="ec">
-      <div class="ab">Galerie <small>● Wi-Fi</small></div>
+      <div class="ab">Galerie <small>Wi-Fi</small></div>
       <div class="corps">
         <div class="vignettes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="tu"><small>Sélection</small>14:02 · position enregistrée</div>
-      </div></div><figcaption>Maquette Android — galerie</figcaption></figure>
+      </div></div><figcaption>Android, galerie</figcaption></figure>
     <figure class="tel ios"><div class="ec">
-      <div class="ab">Image en direct <small>● Wi-Fi</small></div>
+      <div class="ab">Image en direct <small>Wi-Fi</small></div>
       <div class="corps">
-        <div class="plan" style="background:linear-gradient(160deg,#25443a,#12201b 60%,#2f2a1c)"></div>
+        <div class="plan" style="background:linear-gradient(160deg,#b9c4c9,#8a969b 55%,#5f6a5c)"></div>
         <span class="bt">Prendre une photo</span>
         <div class="tu"><small>Carte microSD</small>212 photos · 61 % libre</div>
-      </div></div><figcaption>Maquette iOS — image en direct</figcaption></figure>
+      </div></div><figcaption>iPhone, image en direct</figcaption></figure>
   </div>
-</div></section>
+</section>
 
 <!-- ===================== 06 ===================== -->
-<section id="a6"><div class="w">
-  <h2><em>06</em>Liaison assistance par LoRa</h2>
-  <p class="intro">Deux cartes, une dans la voiture et une à l'assistance. Là où la 4G ne passe pas, elles se parlent directement par radio longue portée : position, état de la voiture, messages courts.</p>
-  <div class="puces"><span>LoRa 868 MHz</span><span>GPS</span><span>Bluetooth</span><span>Qwiic</span><span>2 cartes</span></div>
+<section id="a6">
+  <h2>Liaison assistance par LoRa</h2>
+  <p class="intro">Deux cartes, une dans la voiture et une à l'assistance. Là où la 4G ne passe pas, elles se parlent directement par radio longue portée : position, état de la voiture, messages courts.</p>
+  <p class="ref">Utilise : LoRa 868 MHz, GPS, Bluetooth, Qwiic, 2 cartes</p>
   <div class="deux">
     <div>
       <h3>Matériel à ajouter</h3>
       <ul class="mat">
-        <li><b>Deux cartes</b> montées, une antenne 868 MHz sur chacune.</li>
-        <li><b>Côté voiture</b> : antenne GPS, cellule 18650, 12 V.</li>
-        <li><b>Côté assistance</b> : une alimentation USB-C et un téléphone, ou un écran OLED.</li>
+        <li><b>Deux cartes</b> montées, une antenne 868 MHz sur chacune.</li>
+        <li><b>Côté voiture</b> : antenne GPS, cellule 18650, 12 V.</li>
+        <li><b>Côté assistance</b> : une alimentation USB-C et un téléphone, ou un écran OLED.</li>
       </ul>
       <h3>Fonctionnement</h3>
       <ol class="etapes">
@@ -368,42 +275,42 @@ footer b{color:var(--texte)}
         <li>L'assistance peut répondre par un message court, affiché dans la voiture.</li>
         <li>Quand la 4G revient, la télémétrie complète reprend.</li>
       </ol>
-      <p class="note">La portée dépend du relief et des antennes : à mesurer sur le terrain. Le débit LoRa est faible, il convient à quelques valeurs et à des messages, pas à la télémétrie complète.</p>
+      <p class="note">La portée dépend du relief et des antennes : à mesurer sur le terrain. Le débit LoRa est faible, il convient à quelques valeurs et à des messages, pas à la télémétrie complète.</p>
     </div>
     <div>
       <h3>Branchement, côté voiture</h3>
-      <div class="cab" data-cab='[["12 V après contact","par fusible","J2 · 12 V","p"],["Masse châssis","","J2 · GND","m"],["18650","","J2 · B− / B+","b"],["Antenne 868 MHz","U.FL","prise LoRa","r"],["Antenne GPS active","U.FL","prise GPS","r"],["Écran OLED","câble Qwiic","J3 · Qwiic","b"]]'></div>
-      <p class="note">Côté assistance : une antenne 868 MHz et un câble USB-C suffisent.</p>
+      <div class="cab" data-cab='[["12 V après contact","par fusible","J2 · 12 V","p"],["Masse châssis","","J2 · GND","m"],["18650","","J2 · B− / B+","b"],["Antenne 868 MHz","U.FL","prise LoRa","r"],["Antenne GPS active","U.FL","prise GPS","r"],["Écran OLED","câble Qwiic","J3 · Qwiic","b"]]'></div>
+      <p class="note">Côté assistance : une antenne 868 MHz et un câble USB-C suffisent.</p>
     </div>
   </div>
   <h3>Sur le téléphone</h3>
   <div class="tels">
     <figure class="tel and"><div class="ec">
-      <div class="ab">Assistance <small>● LoRa</small></div>
+      <div class="ab">Assistance <small>LoRa</small></div>
       <div class="corps">
         <div class="plan"><i style="left:66%;top:30%"></i></div>
         <div class="g2"><div class="tu"><small>Signal</small><b>−97</b> dBm</div><div class="tu"><small>Reçu</small>il y a 8 s</div></div>
         <div class="tu"><small>État voiture</small><span class="ok">Tout est normal</span></div>
-      </div></div><figcaption>Maquette Android — suivi radio</figcaption></figure>
+      </div></div><figcaption>Android, suivi radio</figcaption></figure>
     <figure class="tel ios"><div class="ec">
-      <div class="ab">Messages <small>● LoRa</small></div>
+      <div class="ab">Messages <small>LoRa</small></div>
       <div class="corps">
         <div class="bulle r">Crevaison avant droit</div>
         <div class="bulle e">Reçu. Roue prête à l'entrée du parc.</div>
         <div class="bulle r">Arrivée dans 6 min</div>
         <span class="bt gris">Écrire un message court…</span>
-      </div></div><figcaption>Maquette iOS — messages</figcaption></figure>
+      </div></div><figcaption>iPhone, messages</figcaption></figure>
   </div>
-</div></section>
+</section>
 
 <!-- ===================== APP ===================== -->
-<section id="app"><div class="w">
-  <h2><em>07</em>L'application mobile, Android et iOS</h2>
-  <p class="intro">Une seule application pour les six usages, identique sur Android et sur iPhone. Elle reste à développer : les écrans de cette page en sont les maquettes.</p>
-  <div class="grille" style="margin-top:18px">
-    <div class="bloc"><h3>Bluetooth</h3><p>Près de la voiture, sans réseau : réglage des seuils, état de la carte, aperçu en direct.</p></div>
-    <div class="bloc"><h3>Wi-Fi</h3><p>À l'arrêt : téléchargement des roulages, galerie de photos, image de la caméra.</p></div>
-    <div class="bloc"><h3>Internet, par la 4G de la carte</h3><p>À distance : suivi en direct et alertes, par l'intermédiaire d'un serveur.</p></div>
+<section id="app">
+  <h2>L'application mobile, Android et iOS</h2>
+  <p class="intro">Une seule application pour les six usages, identique sur Android et sur iPhone. Elle reste à développer : les écrans de cette page en sont les maquettes.</p>
+  <div class="fiches">
+    <div><h3>Bluetooth</h3><p>Près de la voiture, sans réseau : réglage des seuils, état de la carte, aperçu en direct.</p></div>
+    <div><h3>Wi-Fi</h3><p>À l'arrêt : téléchargement des roulages, galerie de photos, image de la caméra.</p></div>
+    <div><h3>Internet, par la 4G de la carte</h3><p>À distance : suivi en direct et alertes, par l'intermédiaire d'un serveur.</p></div>
   </div>
   <h3>Ce qu'il faudra pour la réaliser</h3>
   <ol class="etapes">
@@ -411,33 +318,33 @@ footer b{color:var(--texte)}
     <li><b>Un petit serveur</b> pour le suivi à distance, qui peut tourner sur le même serveur que ce site.</li>
     <li><b>L'application elle-même</b>, écrite une seule fois pour les deux systèmes, puis publiée sur les deux magasins d'applications.</li>
   </ol>
-</div></section>
+</section>
 
-<footer><div class="w">
-  <p><b>Carte ANDY</b> — Projet Thierry, La Réunion. <a href="index.html">Retour à la présentation de la carte</a></p>
-  <p>Les couleurs des fils sur les schémas servent à la lecture : ce ne sont pas les couleurs d'un faisceau réel.</p>
-  <p>Dernière mise à jour : <b>2 janvier 2027</b> · version de la carte : <b>v3.4</b></p>
-</div></footer>
+<footer>
+  <p><b>Carte ANDY</b>, projet de Thierry, La Réunion. <a href="index.html">Retour à la carte</a></p>
+  <p>Les couleurs des fils servent à la lecture des schémas. Elles ne correspondent pas à un faisceau réel.</p>
+  <p>Mise à jour le 2 janvier 2027. Carte v3.5.</p>
+</footer>
 
 <script>
 // Dessine chaque schéma de branchement à partir de sa liste : [élément, précision, borne de la carte, type]
 (function(){
-  var coul={p:'#e5604c',m:'#9db3a9',s:'#e8a33d',c:'#c58af9',r:'#5aa9e6',b:'#2fbf83'};
+  var coul={p:'#d0021b',m:'#555',s:'#d97900',c:'#7a3fc0',r:'#1769c2',b:'#0a8a4a'};
   var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
   document.querySelectorAll('[data-cab]').forEach(function(el){
     var L=JSON.parse(el.getAttribute('data-cab')),h=46,H=L.length*h+46,s='';
-    s+='<svg viewBox="0 0 470 '+H+'" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" role="img" aria-label="Schéma de branchement">';
-    s+='<rect x="256" y="6" width="208" height="'+(H-12)+'" rx="10" fill="#14553c" stroke="#2fbf83" stroke-width="1.5"/>';
-    s+='<text x="360" y="28" text-anchor="middle" fill="#e6efe9" font-size="13" font-weight="700">Carte ANDY</text>';
+    s+='<svg viewBox="0 0 470 '+H+'" xmlns="http://www.w3.org/2000/svg" font-family="Archivo,Arial,sans-serif" role="img" aria-label="Schéma de branchement">';
+    s+='<rect x="256" y="6" width="208" height="'+(H-12)+'" fill="#0c5d35"/>';
+    s+='<text x="360" y="28" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Carte ANDY</text>';
     L.forEach(function(r,i){
-      var y=46+i*h+16,c=coul[r[3]]||'#9db3a9';
-      s+='<rect x="6" y="'+(y-15)+'" width="204" height="34" rx="7" fill="#16211d" stroke="#263a33"/>';
-      s+='<text x="16" y="'+(r[1]?y-1:y+6)+'" fill="#e6efe9" font-size="13">'+esc(r[0])+'</text>';
-      if(r[1])s+='<text x="16" y="'+(y+13)+'" fill="#9db3a9" font-size="10.5">'+esc(r[1])+'</text>';
+      var y=46+i*h+16,c=coul[r[3]]||'#555';
+      s+='<rect x="6" y="'+(y-15)+'" width="204" height="34" fill="#fff" stroke="#111"/>';
+      s+='<text x="16" y="'+(r[1]?y-1:y+6)+'" fill="#111" font-size="13">'+esc(r[0])+'</text>';
+      if(r[1])s+='<text x="16" y="'+(y+13)+'" fill="#555" font-size="10.5">'+esc(r[1])+'</text>';
       s+='<path d="M210 '+(y+2)+'H264" stroke="'+c+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
       s+='<circle cx="210" cy="'+(y+2)+'" r="4" fill="'+c+'"/>';
-      s+='<rect x="264" y="'+(y-13)+'" width="192" height="30" rx="6" fill="#0c1210" stroke="'+c+'"/>';
-      s+='<text x="272" y="'+(y+7)+'" fill="#e6efe9" font-size="12.5" font-family="ui-monospace,monospace">'+esc(r[2])+'</text>';
+      s+='<rect x="264" y="'+(y-13)+'" width="192" height="30" fill="#fff" stroke-width="2" stroke="'+c+'"/>';
+      s+='<text x="272" y="'+(y+7)+'" fill="#111" font-size="12.5" font-weight="600">'+esc(r[2])+'</text>';
     });
     el.innerHTML=s+'</svg>';
   });
