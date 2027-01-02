@@ -80,6 +80,8 @@ td small{color:var(--doux)}
 .g-lib td:nth-child(2)::before{background:#fff}
 .legende{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--doux);margin:12px 0 0}
 .legende i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--trait);border-radius:12px}
+h3.sous{margin:30px 0 10px}
 ul.points{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 ul.points li{background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:12px 16px;color:var(--doux);font-size:15px}
 ul.points li b{color:var(--texte)}
@@ -112,6 +114,7 @@ footer b{color:var(--texte)}
   <a href="#implantation">Implantation</a>
   <a href="#brochage">Brochage</a>
   <a href="#connecteurs">Connecteurs</a>
+  <a href="#boitier">Boîtier</a>
   <a href="#alimentation">Alimentation</a>
   <a href="#etat">État</a>
   <a href="#journal">Journal</a>
@@ -122,7 +125,7 @@ footer b{color:var(--texte)}
   <div class="sur">Projet Thierry · carte rallye</div>
   <h1>Carte <span>ANDY</span></h1>
   <p class="chapo">Une carte électronique sur mesure pour voiture de rallye : elle mesure, enregistre, filme et transmet, en 4G comme en LoRa, depuis 70 × 84 mm.</p>
-  <div class="etat"><i></i>Version 3.3 — vérifiée, prête à commander, pas encore commandée</div>
+  <div class="etat"><i></i>Version 3.4 — dessinée, ni fabriquée ni testée</div>
   <p style="margin:18px 0 0"><a href="applications.html" style="font-weight:600">Voir les 6 applications possibles de la carte →</a></p>
   <div class="chiffres">
     <div><b>70 × 84</b><small>millimètres</small></div>
@@ -137,10 +140,10 @@ footer b{color:var(--texte)}
   <p class="intro">Tout est sur une seule carte, assemblée en usine chez JLCPCB. Les références entre parenthèses sont celles du catalogue JLCPCB.</p>
   <div class="grille">
     <div class="bloc"><h3>Processeur</h3><div class="ref">ESP32-S3-WROOM-1-N16R8 (C2913202)</div><p>Wi-Fi et Bluetooth, 16 Mo de flash, 8 Mo de mémoire PSRAM. Programmation par l'USB-C.</p></div>
-    <div class="bloc"><h3>4G + GPS <span class="bus">UART</span></h3><div class="ref">SIMCom A7670E-FASE (C7435296)</div><p>Modem 4G avec GPS intégré, support nano-SIM, deux prises d'antenne U.FL. Prévu pour une carte SIM Orange Réunion.</p></div>
-    <div class="bloc"><h3>LoRa 868 MHz <span class="bus">SPI</span></h3><div class="ref">Ai-Thinker Ra-01SH (C2764087)</div><p>Radio longue portée à base de SX1262. L'antenne 868 MHz se branche sur la prise IPEX du module lui-même. Pour transmettre là où la 4G ne passe pas.</p></div>
+    <div class="bloc"><h3>4G + GPS <span class="bus">UART</span></h3><div class="ref">SIMCom A7670E-FASE (C7435296)</div><p>Modem 4G avec GPS intégré, support nano-SIM, deux prises d'antenne U.FL. Le GPS demande une antenne active. Prévu pour une carte SIM Orange Réunion.</p></div>
+    <div class="bloc"><h3>LoRa 868 MHz <span class="bus">SPI</span></h3><div class="ref">Ai-Thinker Ra-01SH (C2764087)</div><p>Radio longue portée à base de SX1262. Antenne 868 MHz sur une prise U.FL. Pour transmettre là où la 4G ne passe pas.</p></div>
     <div class="bloc"><h3>Bus CAN <span class="bus">TWAI</span></h3><div class="ref">SN65HVD230</div><p>Dialogue avec le calculateur moteur et les autres équipements de la voiture.</p></div>
-    <div class="bloc"><h3>Caméra <span class="bus">DVP</span></h3><div class="ref">Connecteur FPC 24 broches, pas 0,5 mm</div><p>Pour une caméra OV2640 ou OV5640, en liaison parallèle 8 bits.</p></div>
+    <div class="bloc"><h3>Caméra <span class="bus">DVP</span></h3><div class="ref">Connecteur FPC 24 broches, pas 0,5 mm</div><p>Pour une caméra OV2640 ou OV5640, en liaison parallèle 8 bits. Le boîtier est dessiné pour une OV2640 ; le modèle exact n'est pas encore confirmé.</p></div>
     <div class="bloc"><h3>Accéléromètre + gyroscope <span class="bus">I2C</span></h3><div class="ref">ISM330DHCX</div><p>Centrale inertielle 6 axes de gamme industrielle : accélérations, freinages, appuis en virage.</p></div>
     <div class="bloc"><h3>Carte microSD <span class="bus">SPI</span></h3><div class="ref">Molex 104031-0811 (C585350)</div><p>Enregistrement embarqué des mesures. La carte s'insère par le bord gauche.</p></div>
     <div class="bloc"><h3>4 entrées analogiques <span class="bus">I2C</span></h3><div class="ref">ADS1115, 16 bits</div><p>Plage 0-5 V, avec pont diviseur et protection sur chaque entrée. Pour des capteurs de pression, de position ou de température.</p></div>
@@ -172,42 +175,12 @@ footer b{color:var(--texte)}
   <p class="intro">La carte est routée en 6 couches. Les deux plans, masse et 3,3 V, ne portent aucune piste : c'est ce qui protège les trois liaisons radio du bruit.</p>
   <div class="deux">
     <figure>
-      <svg viewBox="-20 -46 740 916" role="img" aria-label="Schéma d'implantation des blocs sur la carte">
-        <rect x="0" y="0" width="700" height="840" rx="14" fill="#14553c" stroke="#2fbf83" stroke-width="3"/>
-        <g fill="#0c1210" stroke="#e8a33d" stroke-width="2">
-          <rect x="25" y="8" width="180" height="255" rx="4"/>
-          <rect x="340" y="120" width="240" height="240" rx="4"/>
-          <rect x="15" y="300" width="170" height="160" rx="4"/>
-          <rect x="0" y="540" width="130" height="130" rx="3"/>
-          <rect x="370" y="415" width="130" height="120" rx="3"/>
-          <rect x="215" y="422" width="110" height="58" rx="3"/>
-          <rect x="165" y="502" width="170" height="58" rx="3"/>
-          <rect x="160" y="684" width="200" height="62" rx="3"/>
-          <rect x="230" y="798" width="160" height="42" rx="3"/>
-          <rect x="555" y="780" width="90" height="60" rx="3"/>
-          <rect x="520" y="548" width="170" height="200" rx="4"/>
-          <rect x="520" y="478" width="170" height="50" rx="3"/>
-        </g>
-        <rect x="25" y="8" width="180" height="58" rx="4" fill="#1b6e4d" stroke="#e8a33d" stroke-width="2"/>
-        <g font-family="system-ui,sans-serif" font-size="21" fill="#e6efe9" text-anchor="middle">
-          <text x="115" y="44" font-size="17">antenne Wi-Fi</text>
-          <text x="115" y="172" font-weight="700">ESP32-S3</text>
-          <text x="460" y="236" font-weight="700">Modem</text><text x="460" y="264">4G + GPS</text>
-          <text x="100" y="388" font-weight="700">LoRa</text>
-          <text x="65" y="612" font-size="18">microSD</text>
-          <text x="435" y="482" font-size="18">nano-SIM</text>
-          <text x="270" y="458" font-size="17">capteurs</text>
-          <text x="250" y="538" font-size="17">4 entrées ana.</text>
-          <text x="260" y="722" font-size="18">8 sorties</text>
-          <text x="310" y="826" font-size="17">caméra</text>
-          <text x="600" y="817" font-size="17">USB-C</text>
-          <text x="605" y="640" font-size="18">Alimentation</text><text x="605" y="666" font-size="16">12 V + 18650</text>
-          <text x="605" y="510" font-size="15">12V GND B− B+</text>
-        </g>
-        <g stroke="#9db3a9" stroke-width="2" fill="none"><path d="M0 -14H700M0 -22v16M700 -22v16"/><path d="M714 0V840M706 0h16M706 840h16"/></g>
-        <g font-family="ui-monospace,monospace" font-size="18" fill="#9db3a9"><text x="350" y="-20" text-anchor="middle">70 mm</text><text x="722" y="430" transform="rotate(90 722 430)" text-anchor="middle">84 mm</text></g>
+      <svg viewBox="0 0 1083 1269" role="img" aria-label="Recto de la Carte ANDY v3.4 avec le nom des blocs">
+        <image href="img/carte-recto.png" width="1083" height="1269"/>
+        <g fill="#0c1210" fill-opacity=".88" stroke="#e8a33d" stroke-width="1.5"><rect x="148" y="250" width="114" height="30" rx="6"/><rect x="605" y="363" width="186" height="30" rx="6"/><rect x="605" y="697" width="114" height="30" rx="6"/><rect x="95" y="597" width="90" height="30" rx="6"/><rect x="89" y="885" width="102" height="30" rx="6"/><rect x="359" y="1100" width="66" height="30" rx="6"/><rect x="867" y="1150" width="78" height="30" rx="6"/><rect x="111" y="1078" width="78" height="30" rx="6"/><rect x="824" y="945" width="162" height="30" rx="6"/><rect x="637" y="135" width="138" height="30" rx="6"/><rect x="416" y="650" width="150" height="30" rx="6"/><rect x="519" y="1220" width="162" height="30" rx="6"/><rect x="429" y="157" width="66" height="30" rx="6"/><rect x="423" y="217" width="78" height="30" rx="6"/><rect x="323" y="740" width="138" height="30" rx="6"/><rect x="348" y="819" width="102" height="30" rx="6"/><rect x="355" y="947" width="102" height="30" rx="6"/><rect x="835" y="628" width="54" height="30" rx="6"/></g>
+        <g font-family="system-ui,sans-serif" font-size="21" font-weight="600" fill="#e6efe9" text-anchor="middle"><text x="205" y="272">ESP32-S3</text><text x="698" y="385">Modem 4G + GPS</text><text x="662" y="719">nano-SIM</text><text x="140" y="619">caméra</text><text x="140" y="907">microSD</text><text x="392" y="1122">LoRa</text><text x="906" y="1172">USB-C</text><text x="150" y="1100">Qwiic</text><text x="905" y="967">alimentation</text><text x="706" y="157">antenne 4G</text><text x="491" y="672">antenne GPS</text><text x="600" y="1242">antenne LoRa</text><text x="462" y="179">BOOT</text><text x="462" y="239">RESET</text><text x="392" y="762">inertielle</text><text x="399" y="841">ADS1115</text><text x="406" y="969">sorties</text><text x="862" y="650">CAN</text></g>
       </svg>
-      <figcaption>Schéma de principe, à l'échelle, d'après le premier placement. Le bus CAN, le connecteur Qwiic et les deux prises d'antenne U.FL (4G et GPS) ne sont pas représentés.</figcaption>
+      <figcaption>Recto de la v3.4, tracé à partir des fichiers de fabrication, sans les composants. 70 × 84 mm.</figcaption>
     </figure>
     <div>
       <div class="pile">
@@ -220,10 +193,27 @@ footer b{color:var(--texte)}
       </div>
       <figcaption>Empilage des 6 couches.</figcaption>
       <ul class="points ok" style="margin-top:22px">
-        <li><b>Contrôle KiCad de la version 3 :</b> aucune liaison manquante, aucun défaut d'isolement.</li>
-        <li><b>Vias de 0,3 mm</b>, bouchés à la résine ; finition OSP, empilage JLC06161H-3313 du fabricant.</li>
+        <li><b>Contrôle de la v3.4 :</b> ni court-circuit ni coupure relevés sur les fichiers de fabrication. Les dernières retouches y ont été faites directement et n'ont pas été repassées dans KiCad.</li>
+        <li><b>Finition ENIG</b> (dorée), plus facile à souder à la main. Empilage JLC06161H-3313 du fabricant, vias de 0,3 mm.</li>
         <li><b>Empreinte du modem</b> dessinée sur mesure (124 pastilles) d'après la documentation SIMCom, puis comparée à celle du fabricant.</li>
       </ul>
+    </div>
+  </div>
+  <h3 class="sous">Fixation et sérigraphie</h3>
+  <div class="deux">
+    <figure><img src="img/carte-verso.png" width="1083" height="1269" loading="lazy" alt="Verso de la Carte ANDY v3.4 : logo, repères des connecteurs et QR code"><figcaption>Verso de la v3.4, tracé à partir des fichiers de fabrication.</figcaption></figure>
+    <div>
+      <ul class="points ok">
+        <li><b>Quatre trous M3</b> de 3,2 mm, non métallisés. Les plans de cuivre sont dégagés autour.</li>
+        <li><b>Logo</b> : une puce, un piton et une route de rallye.</li>
+        <li><b>Repères des connecteurs</b> imprimés sur les deux faces.</li>
+        <li><b>QR code</b> vers cette page.</li>
+      </ul>
+      <div class="tab" style="margin-top:16px"><table style="min-width:0">
+        <thead><tr><th>Trou</th><th>x (mm)</th><th>y (mm)</th></tr></thead>
+        <tbody><tr><td>1</td><td>36</td><td>3,5</td></tr><tr><td>2</td><td>9,6</td><td>47,9</td></tr><tr><td>3</td><td>50</td><td>80,3</td></tr><tr><td>4</td><td>61,5</td><td>33,8</td></tr></tbody>
+      </table></div>
+      <figcaption>Côté composants, depuis le coin en haut à gauche : x vers la droite, y vers le bas. Tête de vis et entretoise : 5,5 mm de diamètre au maximum.</figcaption>
     </div>
   </div>
 </div></section>
@@ -279,26 +269,70 @@ footer b{color:var(--texte)}
 </div></section>
 
 <section id="connecteurs"><div class="w">
-  <h2><em>05</em>Connecteurs d'entrées-sorties</h2>
-  <p class="intro">Les entrées-sorties sortent sur quatre emplacements traversants au pas de 2,54 mm, prévus pour des embases verrouillables Molex SL soudées à la main. La broche 1 est la pastille carrée.</p>
+  <h2><em>05</em>Connecteurs et antennes</h2>
+  <p class="intro">Les entrées-sorties sortent sur quatre emplacements traversants au pas de 2,54 mm, prévus pour des embases verrouillables Molex SL, soudées à la main sous la carte. La broche 1 est la pastille carrée.</p>
   <div class="tab"><table>
     <thead><tr><th>Repère</th><th>Position</th><th>Broches 1 → n</th></tr></thead>
     <tbody>
       <tr><td>J11 · 10 voies</td><td>bord droit, broche 1 en haut</td><td>OUT0 à OUT7, +3,3 V, GND</td></tr>
-      <tr><td>J12 · 6 voies</td><td>bas centre, broche 1 à gauche</td><td>AI0, AI1, AI2, AI3, +5 V, GND</td></tr>
+      <tr><td>J12 · 6 voies</td><td>bas centre, broche 1 à gauche</td><td>entrées 0-5 V : AI0, AI1, AI2, AI3, +5 V, GND</td></tr>
       <tr><td>J13 · 4 voies</td><td>bas gauche, broche 1 à gauche</td><td>IO1, IO2, +3,3 V, GND</td></tr>
       <tr><td>J14 · 2 voies</td><td>centre, broche 1 à gauche</td><td>CAN H, CAN L</td></tr>
       <tr><td>J2 · 4 plots</td><td>au-dessus du bloc alimentation</td><td>12 V, GND, B−, B+ <small>(fils soudés ; B− n'est pas la masse)</small></td></tr>
     </tbody>
   </table></div>
+  <p class="legende">Positions vues de dessus, côté composants.</p>
+  <h3 class="sous">Références côté carte et côté faisceau</h3>
+  <div class="tab"><table style="min-width:0">
+    <thead><tr><th>Repère</th><th>Embase Molex SL</th><th>Boîtier côté faisceau</th></tr></thead>
+    <tbody>
+      <tr><td>J11</td><td>70543-0009</td><td>50-57-9410</td></tr>
+      <tr><td>J12</td><td>70543-0005</td><td>50-57-9406</td></tr>
+      <tr><td>J13</td><td>70543-0003</td><td>50-57-9404</td></tr>
+      <tr><td>J14</td><td>70543-0001</td><td>50-57-9402</td></tr>
+    </tbody>
+  </table></div>
+  <p class="legende">Contacts à sertir 16-02-0103, pour fil AWG 22 à 24.</p>
+  <h3 class="sous">Antennes</h3>
+  <div class="tab"><table style="min-width:0">
+    <thead><tr><th>Liaison</th><th>Antenne choisie</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td>4G</td><td>Siretta MIKE20, magnétique, 2,5 m</td><td>passive</td></tr>
+      <tr><td>GPS</td><td>Taoglas AA.162.301111, magnétique, 3 m</td><td><b>active</b>, obligatoire</td></tr>
+      <tr><td>LoRa 868</td><td>ANT-868-MHW-SMA-S, adhésive, 2 m</td><td>passive</td></tr>
+    </tbody>
+  </table></div>
+  <p class="legende">Chaque antenne rejoint la carte par un cordon U.FL vers SMA à joint torique, CSI-SGFI-200-UFFR, de 200 mm.</p>
   <ul class="points att" style="margin-top:16px">
-    <li><b>Embases proposées :</b> Molex SL série 70543, droites, à verrou, 3 A par contact. Références côté faisceau à confirmer avant achat.</li>
-    <li><b>Point délicat :</b> autour de J12 la place est comptée (composants à 1,6 mm). Si l'embase à verrou ne passe pas, une embase sans jupe y sera montée.</li>
+    <li><b>Sélection non essayée :</b> ces références peuvent encore changer, et le montage reste à valider sur une vraie carte.</li>
+  </ul>
+</div></section>
+
+<section id="boitier"><div class="w">
+  <h2><em>06</em>Boîtier</h2>
+  <p class="intro">Un boîtier noir à écritures rouges, à imprimer en 3D, qui loge la carte, la cellule 18650 et la caméra. Version 1.4 : dessinée, pas encore imprimée.</p>
+  <figure><img src="img/boitier-ferme.png" width="1280" height="960" loading="lazy" alt="Boîtier noir fermé, montagne et nom Carte ANDY en rouge, vu de dessus et en perspective"><figcaption>Boîtier v1.4 fermé. Les trois pastilles rouges laissent voir les voyants.</figcaption></figure>
+  <div class="deux" style="margin-top:26px">
+    <figure><img src="img/boitier-ouvert.png" width="1280" height="960" loading="lazy" alt="Intérieur du boîtier sans la carte : cellule 18650, plots de fixation et support de caméra"><figcaption>Intérieur, sans la carte ni le couvercle. Vue de la v1.3, dont la v1.4 reprend la structure. En bleu, la cellule 18650 ; les autres couleurs servent à la lecture.</figcaption></figure>
+    <ul class="points ok">
+      <li><b>146 × 118 × 51 mm</b>, pattes comprises, hors vis, prises SMA et presse-étoupe. Quatre trous M5, entraxes 130 × 83 mm.</li>
+      <li><b>Caméra à l'intérieur</b>, derrière un hublot en verre de 25 mm.</li>
+      <li><b>Joints partout :</b> cordon silicone sous le couvercle, joint torique au hublot, trappe vissée sur l'USB-C, presse-étoupe M20 pour le faisceau, évent à membrane M12.</li>
+      <li><b>Trois prises SMA</b> à l'arrière : 4G, GPS et LoRa.</li>
+      <li><b>Matières prévues :</b> ASA noir et rouge, joints souples en TPU.</li>
+      <li><b>microSD, BOOT et RESET</b> accessibles couvercle ouvert.</li>
+    </ul>
+  </div>
+  <ul class="points att" style="margin-top:16px">
+    <li><b>Étanchéité non prouvée.</b> Le boîtier est conçu pour résister à l'eau ; un essai à vide, sans électronique, doit le confirmer.</li>
+    <li><b>Tenue au choc seulement calculée</b>, pour 20 g, avec une impression réussie. Les vibrations répétées, les vis et le verre ne sont pas couverts par ce calcul.</li>
+    <li><b>Caméra à confirmer :</b> le logement suppose une OV2640 à tête de 8,5 mm et nappe de 75 mm.</li>
+    <li><b>Hauteur des connecteurs branchés</b> sous la carte à vérifier sur les pièces réelles.</li>
   </ul>
 </div></section>
 
 <section id="alimentation"><div class="w">
-  <h2><em>06</em>Alimentation et choix de conception</h2>
+  <h2><em>07</em>Alimentation et choix de conception</h2>
   <p class="intro">La carte accepte trois sources et bascule de l'une à l'autre : le 12 V de la voiture, le 5 V de l'USB-C et une cellule 18650.</p>
   <div class="deux">
     <ul class="points ok">
@@ -317,42 +351,47 @@ footer b{color:var(--texte)}
 </div></section>
 
 <section id="etat"><div class="w">
-  <h2><em>07</em>État d'avancement</h2>
-  <p class="intro">La carte est dessinée et routée, les fichiers de fabrication de la version 3 existent. Elle n'est pas encore commandée, et rien n'a été testé sur table.</p>
+  <h2><em>08</em>État d'avancement</h2>
+  <p class="intro">La carte est dessinée et routée, les fichiers de fabrication de la version 3.4 existent, et son boîtier est dessiné. Rien n'est encore fabriqué, imprimé ni testé.</p>
   <div class="deux">
     <div>
       <h3>Fait</h3>
       <ul class="points ok">
         <li>Cahier des charges et brochage figés.</li>
         <li>Placement, routage 6 couches, contrôle des règles.</li>
-        <li>Gerbers, nomenclature et fichier de placement de la version 3.3.</li>
+        <li>Gerbers, nomenclature et fichier de placement de la version 3.4.</li>
         <li>Stock vérifié pour le modem et le lecteur microSD.</li>
         <li>Devis réel obtenu : 5 circuits 6 couches, dont 2 cartes assemblées.</li>
-        <li>Sens des diodes, LED et petits boîtiers contrôlé dans la visionneuse d'assemblage (22 composants conformes).</li>
+        <li>Position et sens des composants contrôlés dans la visionneuse d'assemblage.</li>
         <li>Brochage des connecteurs relevé directement sur les fichiers de fabrication.</li>
         <li>Protection de la 18650 et alimentation de l'antenne GPS comparées aux fiches techniques : câblage conforme.</li>
-        <li>Pistes d'antenne 4G et GPS ramenées à 0,15 mm pour 50 Ω (valeur calculée).</li>
+        <li>Alimentation du GPS corrigée selon les consignes de SIMCom.</li>
+        <li>Connecteurs, cordons et antennes sélectionnés.</li>
+        <li>Boîtier v1.4 dessiné, avec caméra et joints.</li>
         <li>Programme de test écrit (syntaxe contrôlée, pas encore exécuté sur une carte).</li>
       </ul>
     </div>
     <div>
-      <h3>À vérifier à la réception</h3>
+      <h3>Reste à vérifier</h3>
       <ul class="points att">
-        <li><b>Devis à relever de nouveau</b> avec les fichiers de la version 3.3.</li>
+        <li><b>Antenne LoRa :</b> la piste mesure environ 33 mm, dont 21 mm sur une couche interne. Ce tracé est à réexaminer avant la fabrication.</li>
         <li><b>Sens de la nappe caméra</b> à contrôler avec la caméra retenue avant de la brancher.</li>
         <li><b>Aiguillage d'antenne du LoRa :</b> à confirmer par un essai radio entre deux cartes.</li>
         <li><b>Protection de la 18650 :</b> seuil estimé entre 1,5 et 2,5 A ; tenue de la tension à mesurer pendant l'accrochage du modem.</li>
         <li><b>Étage 12 V</b> jamais essayé ; programme de test à exécuter sur la carte réelle.</li>
+        <li><b>Boîtier :</b> impression, essai à l'eau et essai sur la voiture à faire.</li>
       </ul>
     </div>
   </div>
 </div></section>
 
 <section id="journal"><div class="w">
-  <h2><em>08</em>Journal des évolutions</h2>
+  <h2><em>09</em>Journal des évolutions</h2>
   <p class="intro">Cette page est mise à jour à chaque évolution de la carte. La plus récente est en haut.</p>
   <div class="journal">
     <!-- JOURNAL : ajouter la nouvelle entrée ici, en premier -->
+    <article><time>2 janvier 2027 · boîtier v1.4</time><h3>Un boîtier noir et rouge, avec caméra et joints</h3><p>Le boîtier loge la carte, la cellule 18650 et la caméra derrière un hublot. Le couvercle, l'USB-C, le faisceau et les trois antennes reçoivent des joints. Connecteurs, cordons et antennes sont sélectionnés. Rien n'est encore imprimé.</p></article>
+    <article><time>2 janvier 2027 · v3.4</time><h3>Trous de fixation, sérigraphie et finition dorée</h3><p>Quatre trous M3, logo, repères des connecteurs et QR code vers cette page. Finition ENIG. Cette version part des fichiers de la v3.2, avec ses retouches du GPS : la prise U.FL du LoRa et sa piste y sont donc présentes, et les pistes 4G et GPS y font 0,17 mm.</p></article>
     <article><time>1er janvier 2027 · v3.3</time><h3>Une seule version de référence</h3><p>Deux jeux de fichiers existaient en parallèle. La version 3.3 les réunit : les retouches du GPS de la version 3.2 (résistance en série sur la commande d'alimentation, liaison série en 1 kΩ) et la suppression de la piste d'antenne LoRa.</p></article>
     <article><time>1er janvier 2027 · avant la v3.3</time><h3>Dernières vérifications avant commande</h3><p>La piste d'antenne LoRa, longue et mal référencée, disparaît avec son connecteur : l'antenne se branche sur la prise du module. Pistes 4G et GPS ramenées à 0,15 mm. Rotations d'assemblage corrigées pour quatre composants. Protection batterie et antenne GPS vérifiées sur fiche technique. Programme de test écrit.</p></article>
     <article><time>1er janvier 2027 · v3, soir</time><h3>Connecteurs, devis réel et applications</h3><p>La carte v3 reste inchangée : les entrées-sorties reçoivent des embases verrouillables au pas de 2,54 mm dans les emplacements existants. Le modem reste en 4G. Devis réel obtenu, orientation des composants contrôlée. Le site gagne une page de six applications possibles.</p></article>
@@ -366,7 +405,7 @@ footer b{color:var(--texte)}
 
 <footer><div class="w">
   <p><b>Carte ANDY</b> — Projet Thierry, La Réunion. Conception sous KiCad, fabrication et assemblage prévus chez JLCPCB.</p>
-  <p>Dernière mise à jour : <b>1er janvier 2027</b> · version de la carte : <b>v3.3</b></p>
+  <p>Dernière mise à jour : <b>2 janvier 2027</b> · version de la carte : <b>v3.4</b> · boîtier : <b>v1.4</b></p>
 </div></footer>
 
 </body>
